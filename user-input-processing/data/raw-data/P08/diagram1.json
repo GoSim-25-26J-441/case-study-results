@@ -1,0 +1,119 @@
+{
+  "services": [
+    {
+      "name": "api-gateway",
+      "kind": "gateway"
+    },
+    {
+      "name": "user-service",
+      "kind": "service"
+    },
+    {
+      "name": "order-service",
+      "kind": "service"
+    },
+    {
+      "name": "payment-service",
+      "kind": "service"
+    },
+    {
+      "name": "client-1",
+      "kind": "client"
+    },
+    {
+      "name": "api-payment",
+      "kind": "gateway"
+    },
+    {
+      "name": "notification-service",
+      "kind": "service"
+    }
+  ],
+  "datastores": [
+    {
+      "name": "user-db"
+    },
+    {
+      "name": "order-db"
+    },
+    {
+      "name": "payment-db"
+    },
+    {
+      "name": "notification-db"
+    }
+  ],
+  "topics": [],
+  "dependencies": [
+    {
+      "from": "api-gateway",
+      "to": "user-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "api-gateway → user-service"
+    },
+    {
+      "from": "api-gateway",
+      "to": "order-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "api-gateway → order-service"
+    },
+    {
+      "from": "api-gateway",
+      "to": "payment-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "api-gateway → payment-service"
+    },
+    {
+      "from": "user-service",
+      "to": "user-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "user-service → user-db"
+    },
+    {
+      "from": "order-service",
+      "to": "order-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "order-service → order-db"
+    },
+    {
+      "from": "payment-service",
+      "to": "payment-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "payment-service → payment-db"
+    },
+    {
+      "from": "client-1",
+      "to": "api-gateway",
+      "kind": "rest",
+      "sync": true,
+      "label": "client-1 → api-gateway"
+    },
+    {
+      "from": "payment-service",
+      "to": "api-payment",
+      "kind": "rest",
+      "sync": true,
+      "label": "payment-service → api-payment"
+    },
+    {
+      "from": "api-payment",
+      "to": "notification-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "api-payment → service-4"
+    },
+    {
+      "from": "notification-service",
+      "to": "notification-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "notification-service → db-4"
+    }
+  ]
+}

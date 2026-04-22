@@ -1,0 +1,11 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+
+# Local temporary files
+*.tmp
+*.log
+
+# Python / notebook artifacts
+__pycache__/
+.ipynb_checkpoints/

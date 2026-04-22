@@ -1,0 +1,133 @@
+{
+  "services": [
+    {
+      "name": "gateway-1",
+      "kind": "gateway"
+    },
+    {
+      "name": "user-service",
+      "kind": "service"
+    },
+    {
+      "name": "search-service",
+      "kind": "service"
+    },
+    {
+      "name": "booking-service",
+      "kind": "service"
+    },
+    {
+      "name": "payment-service",
+      "kind": "service"
+    },
+    {
+      "name": "pricing-service",
+      "kind": "service"
+    },
+    {
+      "name": "client-1",
+      "kind": "client"
+    }
+  ],
+  "datastores": [
+    {
+      "name": "user-db"
+    },
+    {
+      "name": "search-db"
+    },
+    {
+      "name": "booking-db"
+    },
+    {
+      "name": "payment-db"
+    }
+  ],
+  "topics": [],
+  "dependencies": [
+    {
+      "from": "gateway-1",
+      "to": "user-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "gateway-1 → user-service"
+    },
+    {
+      "from": "gateway-1",
+      "to": "search-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "gateway-1 → search-service"
+    },
+    {
+      "from": "gateway-1",
+      "to": "booking-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "gateway-1 → booking-service"
+    },
+    {
+      "from": "gateway-1",
+      "to": "payment-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "gateway-1 → payment-service"
+    },
+    {
+      "from": "booking-service",
+      "to": "pricing-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "booking-service → pricing-service"
+    },
+    {
+      "from": "pricing-service",
+      "to": "booking-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "pricing-service → booking-service"
+    },
+    {
+      "from": "user-service",
+      "to": "user-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "user-service → user-db"
+    },
+    {
+      "from": "search-service",
+      "to": "search-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "search-service → search-db"
+    },
+    {
+      "from": "booking-service",
+      "to": "booking-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "booking-service → booking-db"
+    },
+    {
+      "from": "payment-service",
+      "to": "payment-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "payment-service → payment-db"
+    },
+    {
+      "from": "client-1",
+      "to": "search-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "client-1 → search-service"
+    },
+    {
+      "from": "client-1",
+      "to": "gateway-1",
+      "kind": "rest",
+      "sync": true,
+      "label": "client-1 → gateway-1"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "services": [
+    {
+      "name": "catalog-service",
+      "kind": "service"
+    },
+    {
+      "name": "inventory-service",
+      "kind": "service"
+    },
+    {
+      "name": "gateway-1",
+      "kind": "gateway"
+    },
+    {
+      "name": "API_GATEWAY:gateway-1",
+      "kind": "service"
+    },
+    {
+      "name": "client-1",
+      "kind": "client"
+    }
+  ],
+  "datastores": [
+    {
+      "name": "catalog-db"
+    },
+    {
+      "name": "inventory-db"
+    }
+  ],
+  "topics": [],
+  "dependencies": [
+    {
+      "from": "gateway-1",
+      "to": "catalog-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "gateway-1 → catalog-service"
+    },
+    {
+      "from": "gateway-1",
+      "to": "inventory-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "gateway-1 → inventory-service"
+    },
+    {
+      "from": "catalog-service",
+      "to": "catalog-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "catalog-service → catalog-db"
+    },
+    {
+      "from": "inventory-service",
+      "to": "inventory-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "inventory-service → inventory-db"
+    },
+    {
+      "from": "client-1",
+      "to": "gateway-1",
+      "kind": "rest",
+      "sync": true,
+      "label": "client-1 → gateway-1"
+    },
+    {
+      "from": "catalog-service",
+      "to": "API_GATEWAY:gateway-1",
+      "kind": "rest",
+      "sync": true,
+      "label": "catalog-service → API_GATEWAY:gateway-1"
+    },
+    {
+      "from": "client-1",
+      "to": "catalog-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "client-1 → catalog-service"
+    }
+  ]
+}

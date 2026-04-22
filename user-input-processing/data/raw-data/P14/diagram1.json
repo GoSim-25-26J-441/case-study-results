@@ -1,0 +1,172 @@
+{
+  "services": [
+    {
+      "name": "gateway-1",
+      "kind": "gateway"
+    },
+    {
+      "name": "user-service",
+      "kind": "service"
+    },
+    {
+      "name": "catalog-service",
+      "kind": "service"
+    },
+    {
+      "name": "order-service",
+      "kind": "service"
+    },
+    {
+      "name": "payment-service",
+      "kind": "service"
+    },
+    {
+      "name": "report-service",
+      "kind": "service"
+    },
+    {
+      "name": "inventory-service",
+      "kind": "service"
+    },
+    {
+      "name": "notification-service",
+      "kind": "service"
+    },
+    {
+      "name": "vendor-system",
+      "kind": "external"
+    },
+    {
+      "name": "client-1",
+      "kind": "client"
+    }
+  ],
+  "datastores": [
+    {
+      "name": "user-db"
+    },
+    {
+      "name": "catalog-db"
+    },
+    {
+      "name": "order-db"
+    },
+    {
+      "name": "payment-db"
+    },
+    {
+      "name": "report-db"
+    },
+    {
+      "name": "inventory-db"
+    }
+  ],
+  "topics": [],
+  "dependencies": [
+    {
+      "from": "gateway-1",
+      "to": "user-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "gateway-1 → user-service"
+    },
+    {
+      "from": "gateway-1",
+      "to": "catalog-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "gateway-1 → catalog-service"
+    },
+    {
+      "from": "gateway-1",
+      "to": "order-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "gateway-1 → order-service"
+    },
+    {
+      "from": "gateway-1",
+      "to": "payment-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "gateway-1 → payment-service"
+    },
+    {
+      "from": "gateway-1",
+      "to": "report-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "gateway-1 → report-service"
+    },
+    {
+      "from": "order-service",
+      "to": "inventory-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "order-service → inventory-service"
+    },
+    {
+      "from": "inventory-service",
+      "to": "order-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "inventory-service → order-service"
+    },
+    {
+      "from": "user-service",
+      "to": "user-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "user-service → user-db"
+    },
+    {
+      "from": "catalog-service",
+      "to": "catalog-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "catalog-service → catalog-db"
+    },
+    {
+      "from": "order-service",
+      "to": "order-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "order-service → order-db"
+    },
+    {
+      "from": "payment-service",
+      "to": "payment-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "payment-service → payment-db"
+    },
+    {
+      "from": "report-service",
+      "to": "report-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "report-service → report-db"
+    },
+    {
+      "from": "inventory-service",
+      "to": "inventory-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "inventory-service → inventory-db"
+    },
+    {
+      "from": "vendor-system",
+      "to": "report-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "vendor-system → report-db"
+    },
+    {
+      "from": "client-1",
+      "to": "gateway-1",
+      "kind": "rest",
+      "sync": true,
+      "label": "client-1 → gateway-1"
+    }
+  ]
+}

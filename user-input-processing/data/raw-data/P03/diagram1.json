@@ -1,0 +1,84 @@
+{
+  "services": [
+    {
+      "name": "billing-service",
+      "kind": "service"
+    },
+    {
+      "name": "report-service",
+      "kind": "service"
+    },
+    {
+      "name": "user-service",
+      "kind": "service"
+    },
+    {
+      "name": "gateway-1",
+      "kind": "gateway"
+    },
+    {
+      "name": "client-1",
+      "kind": "client"
+    }
+  ],
+  "datastores": [
+    {
+      "name": "main-db"
+    },
+    {
+      "name": "report-db"
+    }
+  ],
+  "topics": [],
+  "dependencies": [
+    {
+      "from": "gateway-1",
+      "to": "user-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "gateway-1 → user-service"
+    },
+    {
+      "from": "gateway-1",
+      "to": "billing-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "gateway-1 → billing-service"
+    },
+    {
+      "from": "gateway-1",
+      "to": "report-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "gateway-1 → report-service"
+    },
+    {
+      "from": "user-service",
+      "to": "main-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "user-service → main-db"
+    },
+    {
+      "from": "billing-service",
+      "to": "main-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "billing-service → main-db"
+    },
+    {
+      "from": "report-service",
+      "to": "report-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "report-service → report-db"
+    },
+    {
+      "from": "client-1",
+      "to": "gateway-1",
+      "kind": "rest",
+      "sync": true,
+      "label": "client-1 → gateway-1"
+    }
+  ]
+}

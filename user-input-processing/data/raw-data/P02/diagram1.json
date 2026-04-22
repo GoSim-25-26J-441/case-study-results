@@ -1,0 +1,87 @@
+{
+  "services": [
+    {
+      "name": "gateway-1",
+      "kind": "gateway"
+    },
+    {
+      "name": "auth-service",
+      "kind": "service"
+    },
+    {
+      "name": "order-service",
+      "kind": "service"
+    },
+    {
+      "name": "client-1",
+      "kind": "client"
+    },
+    {
+      "name": "user-service",
+      "kind": "service"
+    }
+  ],
+  "datastores": [
+    {
+      "name": "auth-db"
+    },
+    {
+      "name": "order-db"
+    },
+    {
+      "name": "user-db"
+    }
+  ],
+  "topics": [],
+  "dependencies": [
+    {
+      "from": "gateway-1",
+      "to": "auth-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "gateway-1 → auth-service"
+    },
+    {
+      "from": "gateway-1",
+      "to": "order-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "gateway-1 → order-service"
+    },
+    {
+      "from": "auth-service",
+      "to": "auth-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "auth-service → auth-db"
+    },
+    {
+      "from": "order-service",
+      "to": "order-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "order-service → order-db"
+    },
+    {
+      "from": "client-1",
+      "to": "gateway-1",
+      "kind": "rest",
+      "sync": true,
+      "label": "client-1 → gateway-1"
+    },
+    {
+      "from": "gateway-1",
+      "to": "user-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "gateway-1 → service-3"
+    },
+    {
+      "from": "user-service",
+      "to": "user-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "user-service → db-3"
+    }
+  ]
+}

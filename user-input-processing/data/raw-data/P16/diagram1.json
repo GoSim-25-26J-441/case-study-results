@@ -1,0 +1,166 @@
+{
+  "services": [
+    {
+      "name": "mobile-client",
+      "kind": "service"
+    },
+    {
+      "name": "web-gateway",
+      "kind": "gateway"
+    },
+    {
+      "name": "mobile-gateway",
+      "kind": "gateway"
+    },
+    {
+      "name": "admin-gateway",
+      "kind": "gateway"
+    },
+    {
+      "name": "user-service",
+      "kind": "service"
+    },
+    {
+      "name": "catalog-service",
+      "kind": "service"
+    },
+    {
+      "name": "order-service",
+      "kind": "service"
+    },
+    {
+      "name": "payment-service",
+      "kind": "service"
+    },
+    {
+      "name": "inventory-service",
+      "kind": "service"
+    },
+    {
+      "name": "client-1",
+      "kind": "client"
+    }
+  ],
+  "datastores": [
+    {
+      "name": "user-db"
+    },
+    {
+      "name": "catalog-db"
+    },
+    {
+      "name": "shared-sales-db"
+    },
+    {
+      "name": "inventory-db"
+    }
+  ],
+  "topics": [],
+  "dependencies": [
+    {
+      "from": "mobile-client",
+      "to": "mobile-gateway",
+      "kind": "rest",
+      "sync": true,
+      "label": "mobile-client → mobile-gateway"
+    },
+    {
+      "from": "web-gateway",
+      "to": "user-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "web-gateway → user-service"
+    },
+    {
+      "from": "web-gateway",
+      "to": "catalog-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "web-gateway → catalog-service"
+    },
+    {
+      "from": "web-gateway",
+      "to": "order-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "web-gateway → order-service"
+    },
+    {
+      "from": "mobile-gateway",
+      "to": "user-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "mobile-gateway → user-service"
+    },
+    {
+      "from": "mobile-gateway",
+      "to": "catalog-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "mobile-gateway → catalog-service"
+    },
+    {
+      "from": "mobile-gateway",
+      "to": "payment-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "mobile-gateway → payment-service"
+    },
+    {
+      "from": "order-service",
+      "to": "inventory-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "order-service → inventory-service"
+    },
+    {
+      "from": "user-service",
+      "to": "user-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "user-service → user-db"
+    },
+    {
+      "from": "catalog-service",
+      "to": "catalog-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "catalog-service → catalog-db"
+    },
+    {
+      "from": "order-service",
+      "to": "shared-sales-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "order-service → shared-sales-db"
+    },
+    {
+      "from": "payment-service",
+      "to": "shared-sales-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "payment-service → shared-sales-db"
+    },
+    {
+      "from": "inventory-service",
+      "to": "inventory-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "inventory-service → inventory-db"
+    },
+    {
+      "from": "client-1",
+      "to": "catalog-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "client-1 → catalog-service"
+    },
+    {
+      "from": "client-1",
+      "to": "web-gateway",
+      "kind": "rest",
+      "sync": true,
+      "label": "client-1 → web-gateway"
+    }
+  ]
+}

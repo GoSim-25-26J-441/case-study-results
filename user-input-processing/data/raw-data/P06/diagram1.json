@@ -1,0 +1,73 @@
+{
+  "services": [
+    {
+      "name": "gateway-1",
+      "kind": "gateway"
+    },
+    {
+      "name": "order-service",
+      "kind": "service"
+    },
+    {
+      "name": "inventory-service",
+      "kind": "service"
+    },
+    {
+      "name": "client-1",
+      "kind": "client"
+    }
+  ],
+  "datastores": [
+    {
+      "name": "order-db"
+    },
+    {
+      "name": "inventory-db"
+    }
+  ],
+  "topics": [],
+  "dependencies": [
+    {
+      "from": "gateway-1",
+      "to": "order-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "gateway-1 → order-service"
+    },
+    {
+      "from": "order-service",
+      "to": "inventory-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "order-service → inventory-service"
+    },
+    {
+      "from": "inventory-service",
+      "to": "order-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "inventory-service → order-service"
+    },
+    {
+      "from": "order-service",
+      "to": "order-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "order-service → order-db"
+    },
+    {
+      "from": "inventory-service",
+      "to": "inventory-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "inventory-service → inventory-db"
+    },
+    {
+      "from": "client-1",
+      "to": "gateway-1",
+      "kind": "rest",
+      "sync": true,
+      "label": "client-1 → gateway-1"
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "services": [
+    {
+      "name": "web-gateway",
+      "kind": "gateway"
+    },
+    {
+      "name": "mobile-gateway",
+      "kind": "gateway"
+    },
+    {
+      "name": "user-service",
+      "kind": "service"
+    },
+    {
+      "name": "catalog-service",
+      "kind": "service"
+    },
+    {
+      "name": "cart-service",
+      "kind": "service"
+    },
+    {
+      "name": "order-service",
+      "kind": "service"
+    },
+    {
+      "name": "payment-service",
+      "kind": "service"
+    },
+    {
+      "name": "inventory-service",
+      "kind": "service"
+    },
+    {
+      "name": "shipping-service",
+      "kind": "service"
+    },
+    {
+      "name": "review-service",
+      "kind": "service"
+    },
+    {
+      "name": "recommendation-service",
+      "kind": "service"
+    },
+    {
+      "name": "analytics-service",
+      "kind": "service"
+    },
+    {
+      "name": "auth-service",
+      "kind": "service"
+    },
+    {
+      "name": "notification-service",
+      "kind": "service"
+    },
+    {
+      "name": "web-client",
+      "kind": "client"
+    },
+    {
+      "name": "mobile-client",
+      "kind": "client"
+    }
+  ],
+  "datastores": [
+    {
+      "name": "user-db"
+    },
+    {
+      "name": "catalog-db"
+    },
+    {
+      "name": "cart-db"
+    },
+    {
+      "name": "shared-sales-db"
+    },
+    {
+      "name": "inventory-db"
+    },
+    {
+      "name": "shipping-db"
+    },
+    {
+      "name": "review-db"
+    },
+    {
+      "name": "recommendation-db"
+    },
+    {
+      "name": "analytics-db"
+    },
+    {
+      "name": "auth-db"
+    }
+  ],
+  "topics": [],
+  "dependencies": [
+    {
+      "from": "web-gateway",
+      "to": "user-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "web-gateway → user-service"
+    },
+    {
+      "from": "web-gateway",
+      "to": "catalog-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "web-gateway → catalog-service"
+    },
+    {
+      "from": "web-gateway",
+      "to": "cart-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "web-gateway → cart-service"
+    },
+    {
+      "from": "web-gateway",
+      "to": "order-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "web-gateway → order-service"
+    },
+    {
+      "from": "mobile-gateway",
+      "to": "user-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "mobile-gateway → user-service"
+    },
+    {
+      "from": "mobile-gateway",
+      "to": "catalog-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "mobile-gateway → catalog-service"
+    },
+    {
+      "from": "mobile-gateway",
+      "to": "payment-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "mobile-gateway → payment-service"
+    },
+    {
+      "from": "mobile-gateway",
+      "to": "review-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "mobile-gateway → review-service"
+    },
+    {
+      "from": "order-service",
+      "to": "inventory-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "order-service → inventory-service"
+    },
+    {
+      "from": "order-service",
+      "to": "shipping-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "order-service → shipping-service"
+    },
+    {
+      "from": "catalog-service",
+      "to": "recommendation-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "catalog-service → recommendation-service"
+    },
+    {
+      "from": "order-service",
+      "to": "analytics-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "order-service → analytics-service"
+    },
+    {
+      "from": "web-gateway",
+      "to": "auth-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "web-gateway → auth-service"
+    },
+    {
+      "from": "mobile-gateway",
+      "to": "auth-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "mobile-gateway → auth-service"
+    },
+    {
+      "from": "user-service",
+      "to": "user-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "user-service → user-db"
+    },
+    {
+      "from": "catalog-service",
+      "to": "catalog-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "catalog-service → catalog-db"
+    },
+    {
+      "from": "cart-service",
+      "to": "cart-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "cart-service → cart-db"
+    },
+    {
+      "from": "order-service",
+      "to": "shared-sales-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "order-service → shared-sales-db"
+    },
+    {
+      "from": "payment-service",
+      "to": "shared-sales-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "payment-service → shared-sales-db"
+    },
+    {
+      "from": "inventory-service",
+      "to": "inventory-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "inventory-service → inventory-db"
+    },
+    {
+      "from": "shipping-service",
+      "to": "shipping-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "shipping-service → shipping-db"
+    },
+    {
+      "from": "review-service",
+      "to": "review-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "review-service → review-db"
+    },
+    {
+      "from": "recommendation-service",
+      "to": "recommendation-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "recommendation-service → recommendation-db"
+    },
+    {
+      "from": "analytics-service",
+      "to": "analytics-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "analytics-service → analytics-db"
+    },
+    {
+      "from": "auth-service",
+      "to": "auth-db",
+      "kind": "rest",
+      "sync": true,
+      "label": "auth-service → auth-db"
+    },
+    {
+      "from": "web-client",
+      "to": "catalog-service",
+      "kind": "rest",
+      "sync": true,
+      "label": "client-1 → catalog-service"
+    },
+    {
+      "from": "web-client",
+      "to": "web-gateway",
+      "kind": "rest",
+      "sync": true,
+      "label": "client-1 → web-gateway"
+    },
+    {
+      "from": "mobile-client",
+      "to": "mobile-gateway",
+      "kind": "rest",
+      "sync": true,
+      "label": "client-2 → mobile-gateway"
+    }
+  ]
+}
