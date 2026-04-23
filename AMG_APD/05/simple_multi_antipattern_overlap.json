@@ -1,0 +1,214 @@
+{
+  "graph": {
+    "nodes": {
+      "DATABASE:ops-db": {
+        "id": "DATABASE:ops-db",
+        "name": "ops-db",
+        "kind": "DATABASE"
+      },
+      "SERVICE:inventory": {
+        "id": "SERVICE:inventory",
+        "name": "inventory",
+        "kind": "SERVICE"
+      },
+      "SERVICE:order-hub": {
+        "id": "SERVICE:order-hub",
+        "name": "order-hub",
+        "kind": "SERVICE"
+      },
+      "SERVICE:payments": {
+        "id": "SERVICE:payments",
+        "name": "payments",
+        "kind": "SERVICE"
+      },
+      "SERVICE:shipping": {
+        "id": "SERVICE:shipping",
+        "name": "shipping",
+        "kind": "SERVICE"
+      },
+      "SERVICE:web-ui": {
+        "id": "SERVICE:web-ui",
+        "name": "web-ui",
+        "kind": "SERVICE"
+      }
+    },
+    "edges": [
+      {
+        "from": "SERVICE:web-ui",
+        "to": "SERVICE:order-hub",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:web-ui",
+        "to": "SERVICE:payments",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:web-ui",
+        "to": "SERVICE:inventory",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-hub",
+        "to": "SERVICE:payments",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-hub",
+        "to": "SERVICE:inventory",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-hub",
+        "to": "SERVICE:shipping",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:payments",
+        "to": "SERVICE:order-hub",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-hub",
+        "to": "DATABASE:ops-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:payments",
+        "to": "DATABASE:ops-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:inventory",
+        "to": "DATABASE:ops-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      }
+    ]
+  },
+  "detections": [
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:payments",
+        "SERVICE:order-hub"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "god_service",
+      "severity": "MEDIUM",
+      "title": "God service (high centrality)",
+      "summary": "Service has unusually high incoming/outgoing dependencies",
+      "nodes": [
+        "SERVICE:order-hub"
+      ],
+      "edges": [],
+      "evidence": {
+        "degree": 5,
+        "threshold": 4
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:payments",
+        "SERVICE:order-hub"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:payments",
+        "b": "SERVICE:order-hub"
+      }
+    },
+    {
+      "kind": "shared_database",
+      "severity": "HIGH",
+      "title": "Shared database",
+      "summary": "Multiple services depend on the same database node",
+      "nodes": [
+        "DATABASE:ops-db",
+        "SERVICE:order-hub",
+        "SERVICE:payments",
+        "SERVICE:inventory"
+      ],
+      "edges": [],
+      "evidence": {
+        "clients": 3,
+        "db": "DATABASE:ops-db",
+        "min_clients": 2
+      }
+    },
+    {
+      "kind": "ui_orchestrator",
+      "severity": "MEDIUM",
+      "title": "UI orchestrator",
+      "summary": "UI directly orchestrates multiple backend services",
+      "nodes": [
+        "SERVICE:web-ui",
+        "SERVICE:order-hub",
+        "SERVICE:payments",
+        "SERVICE:inventory"
+      ],
+      "edges": [],
+      "evidence": {
+        "min_out": 2,
+        "sync_targets": 3,
+        "targets": 3,
+        "ui": "SERVICE:web-ui"
+      }
+    }
+  ],
+  "dot_content": "digraph G {\n  rankdir=LR;\n  node [shape=box, style=rounded];\n  labelloc=\"t\"; label=\"simple_multi_antipattern_overlap\"; fontname=\"Helvetica\";\n  \"DATABASE:ops-db\" [label=\"ops-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"SERVICE:web-ui\" [label=\"web-ui\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:order-hub\" [label=\"order-hub\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:payments\" [label=\"payments\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:inventory\" [label=\"inventory\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:shipping\" [label=\"shipping\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:web-ui\" -> \"SERVICE:order-hub\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#0\"];\n  \"SERVICE:web-ui\" -> \"SERVICE:payments\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#1\"];\n  \"SERVICE:web-ui\" -> \"SERVICE:inventory\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#2\"];\n  \"SERVICE:order-hub\" -> \"SERVICE:payments\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#3\"];\n  \"SERVICE:order-hub\" -> \"SERVICE:inventory\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#4\"];\n  \"SERVICE:order-hub\" -> \"SERVICE:shipping\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#5\"];\n  \"SERVICE:payments\" -> \"SERVICE:order-hub\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#6\"];\n  \"SERVICE:order-hub\" -> \"DATABASE:ops-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#7\"];\n  \"SERVICE:payments\" -> \"DATABASE:ops-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#8\"];\n  \"SERVICE:inventory\" -> \"DATABASE:ops-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#9\"];\n}\n",
+  "version_id": "c7ea09ff-0297-43c5-941a-693dfe0d63f7",
+  "version_number": 2,
+  "created_at": "2026-04-11T03:28:06.942911+05:30"
+}

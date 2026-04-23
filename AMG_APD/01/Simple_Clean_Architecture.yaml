@@ -1,0 +1,50 @@
+apis:
+  - name: REST
+    protocol: rest
+configs:
+  slo:
+    target_rps: 180
+conflicts: []
+constraints: {}
+datastores: []
+dependencies:
+  - from: web-ui
+    kind: rest
+    sync: true
+    to: bff
+  - from: bff
+    kind: rest
+    sync: true
+    to: auth-service
+  - from: bff
+    kind: rest
+    sync: true
+    to: catalog-service
+  - from: auth-service
+    kind: rest
+    sync: true
+    to: auth-db
+  - from: catalog-service
+    kind: rest
+    sync: true
+    to: catalog-db
+deploymentHints: {}
+gaps: []
+metadata:
+  generator: sample
+  schemaVersion: 0.1.0
+services:
+  - name: web-ui
+    type: service
+  - name: auth-service
+    type: service
+  - name: catalog-service
+    type: service
+  - name: auth-db
+    type: service
+  - name: catalog-db
+    type: service
+  - name: bff
+    type: api_gateway
+topics: []
+trace: []

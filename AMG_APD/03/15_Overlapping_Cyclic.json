@@ -1,0 +1,645 @@
+{
+  "graph": {
+    "nodes": {
+      "SERVICE:client": {
+        "id": "SERVICE:client",
+        "name": "client",
+        "kind": "SERVICE"
+      },
+      "SERVICE:domain-core": {
+        "id": "SERVICE:domain-core",
+        "name": "domain-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:svc-01": {
+        "id": "SERVICE:svc-01",
+        "name": "svc-01",
+        "kind": "SERVICE"
+      },
+      "SERVICE:svc-02": {
+        "id": "SERVICE:svc-02",
+        "name": "svc-02",
+        "kind": "SERVICE"
+      },
+      "SERVICE:svc-03": {
+        "id": "SERVICE:svc-03",
+        "name": "svc-03",
+        "kind": "SERVICE"
+      },
+      "SERVICE:svc-04": {
+        "id": "SERVICE:svc-04",
+        "name": "svc-04",
+        "kind": "SERVICE"
+      },
+      "SERVICE:svc-05": {
+        "id": "SERVICE:svc-05",
+        "name": "svc-05",
+        "kind": "SERVICE"
+      },
+      "SERVICE:svc-06": {
+        "id": "SERVICE:svc-06",
+        "name": "svc-06",
+        "kind": "SERVICE"
+      },
+      "SERVICE:svc-07": {
+        "id": "SERVICE:svc-07",
+        "name": "svc-07",
+        "kind": "SERVICE"
+      },
+      "SERVICE:svc-08": {
+        "id": "SERVICE:svc-08",
+        "name": "svc-08",
+        "kind": "SERVICE"
+      },
+      "SERVICE:svc-09": {
+        "id": "SERVICE:svc-09",
+        "name": "svc-09",
+        "kind": "SERVICE"
+      },
+      "SERVICE:svc-10": {
+        "id": "SERVICE:svc-10",
+        "name": "svc-10",
+        "kind": "SERVICE"
+      },
+      "SERVICE:svc-11": {
+        "id": "SERVICE:svc-11",
+        "name": "svc-11",
+        "kind": "SERVICE"
+      },
+      "SERVICE:svc-12": {
+        "id": "SERVICE:svc-12",
+        "name": "svc-12",
+        "kind": "SERVICE"
+      },
+      "SERVICE:svc-13": {
+        "id": "SERVICE:svc-13",
+        "name": "svc-13",
+        "kind": "SERVICE"
+      },
+      "SERVICE:svc-14": {
+        "id": "SERVICE:svc-14",
+        "name": "svc-14",
+        "kind": "SERVICE"
+      },
+      "SERVICE:svc-15": {
+        "id": "SERVICE:svc-15",
+        "name": "svc-15",
+        "kind": "SERVICE"
+      }
+    },
+    "edges": [
+      {
+        "from": "SERVICE:client",
+        "to": "SERVICE:domain-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:domain-core",
+        "to": "SERVICE:svc-01",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:svc-01",
+        "to": "SERVICE:domain-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:domain-core",
+        "to": "SERVICE:svc-02",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:svc-02",
+        "to": "SERVICE:domain-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:domain-core",
+        "to": "SERVICE:svc-03",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:svc-03",
+        "to": "SERVICE:domain-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:domain-core",
+        "to": "SERVICE:svc-04",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:svc-04",
+        "to": "SERVICE:domain-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:domain-core",
+        "to": "SERVICE:svc-05",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:svc-05",
+        "to": "SERVICE:domain-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:domain-core",
+        "to": "SERVICE:svc-06",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:svc-06",
+        "to": "SERVICE:domain-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:domain-core",
+        "to": "SERVICE:svc-07",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:svc-07",
+        "to": "SERVICE:domain-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:domain-core",
+        "to": "SERVICE:svc-08",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:svc-08",
+        "to": "SERVICE:domain-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:domain-core",
+        "to": "SERVICE:svc-09",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:svc-09",
+        "to": "SERVICE:domain-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:domain-core",
+        "to": "SERVICE:svc-10",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:svc-10",
+        "to": "SERVICE:domain-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:domain-core",
+        "to": "SERVICE:svc-11",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:svc-11",
+        "to": "SERVICE:domain-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:domain-core",
+        "to": "SERVICE:svc-12",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:svc-12",
+        "to": "SERVICE:domain-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:domain-core",
+        "to": "SERVICE:svc-13",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:svc-13",
+        "to": "SERVICE:domain-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:domain-core",
+        "to": "SERVICE:svc-14",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:svc-14",
+        "to": "SERVICE:domain-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:domain-core",
+        "to": "SERVICE:svc-15",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:svc-15",
+        "to": "SERVICE:domain-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      }
+    ]
+  },
+  "detections": [
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:svc-15",
+        "SERVICE:svc-14",
+        "SERVICE:svc-13",
+        "SERVICE:svc-12",
+        "SERVICE:svc-11",
+        "SERVICE:svc-10",
+        "SERVICE:svc-09",
+        "SERVICE:svc-08",
+        "SERVICE:svc-07",
+        "SERVICE:svc-06",
+        "SERVICE:svc-05",
+        "SERVICE:svc-04",
+        "SERVICE:svc-03",
+        "SERVICE:svc-01",
+        "SERVICE:domain-core",
+        "SERVICE:svc-02"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 16
+      }
+    },
+    {
+      "kind": "god_service",
+      "severity": "MEDIUM",
+      "title": "God service (high centrality)",
+      "summary": "Service has unusually high incoming/outgoing dependencies",
+      "nodes": [
+        "SERVICE:domain-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "degree": 31,
+        "threshold": 4
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:domain-core",
+        "SERVICE:svc-03"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:domain-core",
+        "b": "SERVICE:svc-03"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:domain-core",
+        "SERVICE:svc-05"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:domain-core",
+        "b": "SERVICE:svc-05"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:domain-core",
+        "SERVICE:svc-09"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:domain-core",
+        "b": "SERVICE:svc-09"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:domain-core",
+        "SERVICE:svc-13"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:domain-core",
+        "b": "SERVICE:svc-13"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:domain-core",
+        "SERVICE:svc-15"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:domain-core",
+        "b": "SERVICE:svc-15"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:domain-core",
+        "SERVICE:svc-04"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:domain-core",
+        "b": "SERVICE:svc-04"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:svc-06",
+        "SERVICE:domain-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:svc-06",
+        "b": "SERVICE:domain-core"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:svc-14",
+        "SERVICE:domain-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:svc-14",
+        "b": "SERVICE:domain-core"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:svc-11",
+        "SERVICE:domain-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:svc-11",
+        "b": "SERVICE:domain-core"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:domain-core",
+        "SERVICE:svc-01"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:domain-core",
+        "b": "SERVICE:svc-01"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:domain-core",
+        "SERVICE:svc-02"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:domain-core",
+        "b": "SERVICE:svc-02"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:domain-core",
+        "SERVICE:svc-07"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:domain-core",
+        "b": "SERVICE:svc-07"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:svc-10",
+        "SERVICE:domain-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:svc-10",
+        "b": "SERVICE:domain-core"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:svc-08",
+        "SERVICE:domain-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:svc-08",
+        "b": "SERVICE:domain-core"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:domain-core",
+        "SERVICE:svc-12"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:domain-core",
+        "b": "SERVICE:svc-12"
+      }
+    }
+  ],
+  "dot_content": "digraph G {\n  rankdir=LR;\n  node [shape=box, style=rounded];\n  labelloc=\"t\"; label=\"15_Overlapping_Cyclic\"; fontname=\"Helvetica\";\n  \"SERVICE:svc-09\" [label=\"svc-09\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:svc-10\" [label=\"svc-10\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:svc-06\" [label=\"svc-06\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:svc-02\" [label=\"svc-02\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:svc-05\" [label=\"svc-05\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:svc-08\" [label=\"svc-08\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:svc-15\" [label=\"svc-15\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:client\" [label=\"client\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:svc-04\" [label=\"svc-04\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:svc-07\" [label=\"svc-07\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:svc-12\" [label=\"svc-12\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:svc-13\" [label=\"svc-13\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:svc-14\" [label=\"svc-14\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:svc-11\" [label=\"svc-11\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:domain-core\" [label=\"domain-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:svc-01\" [label=\"svc-01\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:svc-03\" [label=\"svc-03\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:client\" -> \"SERVICE:domain-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#0\"];\n  \"SERVICE:domain-core\" -> \"SERVICE:svc-01\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#1\"];\n  \"SERVICE:svc-01\" -> \"SERVICE:domain-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#2\"];\n  \"SERVICE:domain-core\" -> \"SERVICE:svc-02\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#3\"];\n  \"SERVICE:svc-02\" -> \"SERVICE:domain-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#4\"];\n  \"SERVICE:domain-core\" -> \"SERVICE:svc-03\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#5\"];\n  \"SERVICE:svc-03\" -> \"SERVICE:domain-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#6\"];\n  \"SERVICE:domain-core\" -> \"SERVICE:svc-04\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#7\"];\n  \"SERVICE:svc-04\" -> \"SERVICE:domain-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#8\"];\n  \"SERVICE:domain-core\" -> \"SERVICE:svc-05\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#9\"];\n  \"SERVICE:svc-05\" -> \"SERVICE:domain-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#10\"];\n  \"SERVICE:domain-core\" -> \"SERVICE:svc-06\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#11\"];\n  \"SERVICE:svc-06\" -> \"SERVICE:domain-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#12\"];\n  \"SERVICE:domain-core\" -> \"SERVICE:svc-07\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#13\"];\n  \"SERVICE:svc-07\" -> \"SERVICE:domain-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#14\"];\n  \"SERVICE:domain-core\" -> \"SERVICE:svc-08\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#15\"];\n  \"SERVICE:svc-08\" -> \"SERVICE:domain-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#16\"];\n  \"SERVICE:domain-core\" -> \"SERVICE:svc-09\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#17\"];\n  \"SERVICE:svc-09\" -> \"SERVICE:domain-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#18\"];\n  \"SERVICE:domain-core\" -> \"SERVICE:svc-10\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#19\"];\n  \"SERVICE:svc-10\" -> \"SERVICE:domain-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#20\"];\n  \"SERVICE:domain-core\" -> \"SERVICE:svc-11\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#21\"];\n  \"SERVICE:svc-11\" -> \"SERVICE:domain-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#22\"];\n  \"SERVICE:domain-core\" -> \"SERVICE:svc-12\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#23\"];\n  \"SERVICE:svc-12\" -> \"SERVICE:domain-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#24\"];\n  \"SERVICE:domain-core\" -> \"SERVICE:svc-13\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#25\"];\n  \"SERVICE:svc-13\" -> \"SERVICE:domain-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#26\"];\n  \"SERVICE:domain-core\" -> \"SERVICE:svc-14\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#27\"];\n  \"SERVICE:svc-14\" -> \"SERVICE:domain-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#28\"];\n  \"SERVICE:domain-core\" -> \"SERVICE:svc-15\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#29\"];\n  \"SERVICE:svc-15\" -> \"SERVICE:domain-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#30\"];\n}\n",
+  "version_id": "b91a36d0-b357-4695-975e-04351aaa7395",
+  "version_number": 3,
+  "created_at": "2026-04-11T02:36:21.034873+05:30"
+}

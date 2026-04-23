@@ -1,0 +1,92 @@
+apis:
+    - name: REST
+      protocol: rest
+configs:
+    slo:
+        target_rps: 390
+conflicts: []
+constraints: {}
+datastores: []
+dependencies:
+    - from: account-hub
+      kind: rest
+      sync: true
+      to: profile
+    - from: account-hub_split
+      kind: rest
+      sync: true
+      to: subscriptions
+    - from: account-hub_split
+      kind: rest
+      sync: true
+      to: wallet
+    - from: wallet
+      kind: rest
+      to: account-hub
+    - from: subscriptions
+      kind: rest
+      to: wallet
+    - from: profile
+      kind: rest
+      sync: true
+      to: profile-db
+    - from: subscriptions
+      kind: rest
+      sync: true
+      to: subscriptions-db
+    - from: wallet_split
+      kind: rest
+      sync: true
+      to: wallet-db
+    - from: account-hub
+      kind: rest
+      sync: true
+      to: account-hub_split
+    - from: wallet
+      kind: rest
+      sync: true
+      to: wallet_split
+    - from: mobile-ui
+      kind: rest
+      sync: true
+      to: bff
+    - from: bff
+      kind: rest
+      sync: true
+      to: account-hub
+    - from: bff
+      kind: rest
+      sync: true
+      to: notifications
+deploymentHints: {}
+gaps: []
+metadata:
+    generator: sample
+    schemaVersion: 0.1.0
+services:
+    - name: mobile-ui
+      type: service
+    - name: account-hub
+      type: service
+    - name: profile
+      type: service
+    - name: subscriptions
+      type: service
+    - name: wallet
+      type: service
+    - name: notifications
+      type: service
+    - name: subscriptions-db
+      type: database
+    - name: wallet-db
+      type: database
+    - name: profile-db
+      type: database
+    - name: account-hub_split
+      type: service
+    - name: wallet_split
+      type: service
+    - name: bff
+      type: api_gateway
+topics: []
+trace: []

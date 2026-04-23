@@ -1,0 +1,1154 @@
+{
+  "graph": {
+    "nodes": {
+      "SERVICE:pair-01-a": {
+        "id": "SERVICE:pair-01-a",
+        "name": "pair-01-a",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-01-b": {
+        "id": "SERVICE:pair-01-b",
+        "name": "pair-01-b",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-02-a": {
+        "id": "SERVICE:pair-02-a",
+        "name": "pair-02-a",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-02-b": {
+        "id": "SERVICE:pair-02-b",
+        "name": "pair-02-b",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-03-a": {
+        "id": "SERVICE:pair-03-a",
+        "name": "pair-03-a",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-03-b": {
+        "id": "SERVICE:pair-03-b",
+        "name": "pair-03-b",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-04-a": {
+        "id": "SERVICE:pair-04-a",
+        "name": "pair-04-a",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-04-b": {
+        "id": "SERVICE:pair-04-b",
+        "name": "pair-04-b",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-05-a": {
+        "id": "SERVICE:pair-05-a",
+        "name": "pair-05-a",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-05-b": {
+        "id": "SERVICE:pair-05-b",
+        "name": "pair-05-b",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-06-a": {
+        "id": "SERVICE:pair-06-a",
+        "name": "pair-06-a",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-06-b": {
+        "id": "SERVICE:pair-06-b",
+        "name": "pair-06-b",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-07-a": {
+        "id": "SERVICE:pair-07-a",
+        "name": "pair-07-a",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-07-b": {
+        "id": "SERVICE:pair-07-b",
+        "name": "pair-07-b",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-08-a": {
+        "id": "SERVICE:pair-08-a",
+        "name": "pair-08-a",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-08-b": {
+        "id": "SERVICE:pair-08-b",
+        "name": "pair-08-b",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-09-a": {
+        "id": "SERVICE:pair-09-a",
+        "name": "pair-09-a",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-09-b": {
+        "id": "SERVICE:pair-09-b",
+        "name": "pair-09-b",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-10-a": {
+        "id": "SERVICE:pair-10-a",
+        "name": "pair-10-a",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-10-b": {
+        "id": "SERVICE:pair-10-b",
+        "name": "pair-10-b",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-11-a": {
+        "id": "SERVICE:pair-11-a",
+        "name": "pair-11-a",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-11-b": {
+        "id": "SERVICE:pair-11-b",
+        "name": "pair-11-b",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-12-a": {
+        "id": "SERVICE:pair-12-a",
+        "name": "pair-12-a",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-12-b": {
+        "id": "SERVICE:pair-12-b",
+        "name": "pair-12-b",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-13-a": {
+        "id": "SERVICE:pair-13-a",
+        "name": "pair-13-a",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-13-b": {
+        "id": "SERVICE:pair-13-b",
+        "name": "pair-13-b",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-14-a": {
+        "id": "SERVICE:pair-14-a",
+        "name": "pair-14-a",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-14-b": {
+        "id": "SERVICE:pair-14-b",
+        "name": "pair-14-b",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-15-a": {
+        "id": "SERVICE:pair-15-a",
+        "name": "pair-15-a",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pair-15-b": {
+        "id": "SERVICE:pair-15-b",
+        "name": "pair-15-b",
+        "kind": "SERVICE"
+      }
+    },
+    "edges": [
+      {
+        "from": "SERVICE:pair-01-a",
+        "to": "SERVICE:pair-01-b",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-01-b",
+        "to": "SERVICE:pair-01-a",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-02-a",
+        "to": "SERVICE:pair-02-b",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-02-b",
+        "to": "SERVICE:pair-02-a",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-03-a",
+        "to": "SERVICE:pair-03-b",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-03-b",
+        "to": "SERVICE:pair-03-a",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-04-a",
+        "to": "SERVICE:pair-04-b",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-04-b",
+        "to": "SERVICE:pair-04-a",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-05-a",
+        "to": "SERVICE:pair-05-b",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-05-b",
+        "to": "SERVICE:pair-05-a",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-06-a",
+        "to": "SERVICE:pair-06-b",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-06-b",
+        "to": "SERVICE:pair-06-a",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-07-a",
+        "to": "SERVICE:pair-07-b",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-07-b",
+        "to": "SERVICE:pair-07-a",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-08-a",
+        "to": "SERVICE:pair-08-b",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-08-b",
+        "to": "SERVICE:pair-08-a",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-09-a",
+        "to": "SERVICE:pair-09-b",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-09-b",
+        "to": "SERVICE:pair-09-a",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-10-a",
+        "to": "SERVICE:pair-10-b",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-10-b",
+        "to": "SERVICE:pair-10-a",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-11-a",
+        "to": "SERVICE:pair-11-b",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-11-b",
+        "to": "SERVICE:pair-11-a",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-12-a",
+        "to": "SERVICE:pair-12-b",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-12-b",
+        "to": "SERVICE:pair-12-a",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-13-a",
+        "to": "SERVICE:pair-13-b",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-13-b",
+        "to": "SERVICE:pair-13-a",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-14-a",
+        "to": "SERVICE:pair-14-b",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-14-b",
+        "to": "SERVICE:pair-14-a",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-15-a",
+        "to": "SERVICE:pair-15-b",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pair-15-b",
+        "to": "SERVICE:pair-15-a",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      }
+    ]
+  },
+  "detections": [
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:pair-03-b",
+        "SERVICE:pair-03-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:pair-09-a",
+        "SERVICE:pair-09-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:pair-13-b",
+        "SERVICE:pair-13-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:pair-02-b",
+        "SERVICE:pair-02-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:pair-06-a",
+        "SERVICE:pair-06-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:pair-08-a",
+        "SERVICE:pair-08-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:pair-15-a",
+        "SERVICE:pair-15-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:pair-01-b",
+        "SERVICE:pair-01-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:pair-04-a",
+        "SERVICE:pair-04-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:pair-05-a",
+        "SERVICE:pair-05-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:pair-12-b",
+        "SERVICE:pair-12-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:pair-07-a",
+        "SERVICE:pair-07-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:pair-10-b",
+        "SERVICE:pair-10-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:pair-14-a",
+        "SERVICE:pair-14-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:pair-11-b",
+        "SERVICE:pair-11-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:pair-10-a",
+        "SERVICE:pair-10-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:pair-10-a",
+        "b": "SERVICE:pair-10-b"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:pair-11-b",
+        "SERVICE:pair-11-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:pair-11-b",
+        "b": "SERVICE:pair-11-a"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:pair-14-b",
+        "SERVICE:pair-14-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:pair-14-b",
+        "b": "SERVICE:pair-14-a"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:pair-02-a",
+        "SERVICE:pair-02-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:pair-02-a",
+        "b": "SERVICE:pair-02-b"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:pair-09-a",
+        "SERVICE:pair-09-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:pair-09-a",
+        "b": "SERVICE:pair-09-b"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:pair-08-b",
+        "SERVICE:pair-08-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:pair-08-b",
+        "b": "SERVICE:pair-08-a"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:pair-15-b",
+        "SERVICE:pair-15-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:pair-15-b",
+        "b": "SERVICE:pair-15-a"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:pair-07-a",
+        "SERVICE:pair-07-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:pair-07-a",
+        "b": "SERVICE:pair-07-b"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:pair-03-a",
+        "SERVICE:pair-03-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:pair-03-a",
+        "b": "SERVICE:pair-03-b"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:pair-04-b",
+        "SERVICE:pair-04-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:pair-04-b",
+        "b": "SERVICE:pair-04-a"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:pair-05-a",
+        "SERVICE:pair-05-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:pair-05-a",
+        "b": "SERVICE:pair-05-b"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:pair-06-b",
+        "SERVICE:pair-06-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:pair-06-b",
+        "b": "SERVICE:pair-06-a"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:pair-12-b",
+        "SERVICE:pair-12-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:pair-12-b",
+        "b": "SERVICE:pair-12-a"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:pair-01-a",
+        "SERVICE:pair-01-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:pair-01-a",
+        "b": "SERVICE:pair-01-b"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:pair-13-a",
+        "SERVICE:pair-13-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:pair-13-a",
+        "b": "SERVICE:pair-13-b"
+      }
+    },
+    {
+      "kind": "tight_coupling",
+      "severity": "HIGH",
+      "title": "Tight coupling (synchronous mutual dependency)",
+      "summary": "Services rely heavily on each other via synchronous calls",
+      "nodes": [
+        "SERVICE:pair-04-b",
+        "SERVICE:pair-04-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "ab": 1,
+        "ba": 1,
+        "min_bidir": 1,
+        "ra": 1,
+        "ratio": 0.7,
+        "rb": 1
+      }
+    },
+    {
+      "kind": "tight_coupling",
+      "severity": "HIGH",
+      "title": "Tight coupling (synchronous mutual dependency)",
+      "summary": "Services rely heavily on each other via synchronous calls",
+      "nodes": [
+        "SERVICE:pair-05-b",
+        "SERVICE:pair-05-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "ab": 1,
+        "ba": 1,
+        "min_bidir": 1,
+        "ra": 1,
+        "ratio": 0.7,
+        "rb": 1
+      }
+    },
+    {
+      "kind": "tight_coupling",
+      "severity": "HIGH",
+      "title": "Tight coupling (synchronous mutual dependency)",
+      "summary": "Services rely heavily on each other via synchronous calls",
+      "nodes": [
+        "SERVICE:pair-12-a",
+        "SERVICE:pair-12-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "ab": 1,
+        "ba": 1,
+        "min_bidir": 1,
+        "ra": 1,
+        "ratio": 0.7,
+        "rb": 1
+      }
+    },
+    {
+      "kind": "tight_coupling",
+      "severity": "HIGH",
+      "title": "Tight coupling (synchronous mutual dependency)",
+      "summary": "Services rely heavily on each other via synchronous calls",
+      "nodes": [
+        "SERVICE:pair-02-b",
+        "SERVICE:pair-02-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "ab": 1,
+        "ba": 1,
+        "min_bidir": 1,
+        "ra": 1,
+        "ratio": 0.7,
+        "rb": 1
+      }
+    },
+    {
+      "kind": "tight_coupling",
+      "severity": "HIGH",
+      "title": "Tight coupling (synchronous mutual dependency)",
+      "summary": "Services rely heavily on each other via synchronous calls",
+      "nodes": [
+        "SERVICE:pair-07-b",
+        "SERVICE:pair-07-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "ab": 1,
+        "ba": 1,
+        "min_bidir": 1,
+        "ra": 1,
+        "ratio": 0.7,
+        "rb": 1
+      }
+    },
+    {
+      "kind": "tight_coupling",
+      "severity": "HIGH",
+      "title": "Tight coupling (synchronous mutual dependency)",
+      "summary": "Services rely heavily on each other via synchronous calls",
+      "nodes": [
+        "SERVICE:pair-15-a",
+        "SERVICE:pair-15-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "ab": 1,
+        "ba": 1,
+        "min_bidir": 1,
+        "ra": 1,
+        "ratio": 0.7,
+        "rb": 1
+      }
+    },
+    {
+      "kind": "tight_coupling",
+      "severity": "HIGH",
+      "title": "Tight coupling (synchronous mutual dependency)",
+      "summary": "Services rely heavily on each other via synchronous calls",
+      "nodes": [
+        "SERVICE:pair-10-a",
+        "SERVICE:pair-10-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "ab": 1,
+        "ba": 1,
+        "min_bidir": 1,
+        "ra": 1,
+        "ratio": 0.7,
+        "rb": 1
+      }
+    },
+    {
+      "kind": "tight_coupling",
+      "severity": "HIGH",
+      "title": "Tight coupling (synchronous mutual dependency)",
+      "summary": "Services rely heavily on each other via synchronous calls",
+      "nodes": [
+        "SERVICE:pair-13-b",
+        "SERVICE:pair-13-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "ab": 1,
+        "ba": 1,
+        "min_bidir": 1,
+        "ra": 1,
+        "ratio": 0.7,
+        "rb": 1
+      }
+    },
+    {
+      "kind": "tight_coupling",
+      "severity": "HIGH",
+      "title": "Tight coupling (synchronous mutual dependency)",
+      "summary": "Services rely heavily on each other via synchronous calls",
+      "nodes": [
+        "SERVICE:pair-14-b",
+        "SERVICE:pair-14-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "ab": 1,
+        "ba": 1,
+        "min_bidir": 1,
+        "ra": 1,
+        "ratio": 0.7,
+        "rb": 1
+      }
+    },
+    {
+      "kind": "tight_coupling",
+      "severity": "HIGH",
+      "title": "Tight coupling (synchronous mutual dependency)",
+      "summary": "Services rely heavily on each other via synchronous calls",
+      "nodes": [
+        "SERVICE:pair-06-a",
+        "SERVICE:pair-06-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "ab": 1,
+        "ba": 1,
+        "min_bidir": 1,
+        "ra": 1,
+        "ratio": 0.7,
+        "rb": 1
+      }
+    },
+    {
+      "kind": "tight_coupling",
+      "severity": "HIGH",
+      "title": "Tight coupling (synchronous mutual dependency)",
+      "summary": "Services rely heavily on each other via synchronous calls",
+      "nodes": [
+        "SERVICE:pair-09-a",
+        "SERVICE:pair-09-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "ab": 1,
+        "ba": 1,
+        "min_bidir": 1,
+        "ra": 1,
+        "ratio": 0.7,
+        "rb": 1
+      }
+    },
+    {
+      "kind": "tight_coupling",
+      "severity": "HIGH",
+      "title": "Tight coupling (synchronous mutual dependency)",
+      "summary": "Services rely heavily on each other via synchronous calls",
+      "nodes": [
+        "SERVICE:pair-11-a",
+        "SERVICE:pair-11-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "ab": 1,
+        "ba": 1,
+        "min_bidir": 1,
+        "ra": 1,
+        "ratio": 0.7,
+        "rb": 1
+      }
+    },
+    {
+      "kind": "tight_coupling",
+      "severity": "HIGH",
+      "title": "Tight coupling (synchronous mutual dependency)",
+      "summary": "Services rely heavily on each other via synchronous calls",
+      "nodes": [
+        "SERVICE:pair-01-b",
+        "SERVICE:pair-01-a"
+      ],
+      "edges": [],
+      "evidence": {
+        "ab": 1,
+        "ba": 1,
+        "min_bidir": 1,
+        "ra": 1,
+        "ratio": 0.7,
+        "rb": 1
+      }
+    },
+    {
+      "kind": "tight_coupling",
+      "severity": "HIGH",
+      "title": "Tight coupling (synchronous mutual dependency)",
+      "summary": "Services rely heavily on each other via synchronous calls",
+      "nodes": [
+        "SERVICE:pair-08-a",
+        "SERVICE:pair-08-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "ab": 1,
+        "ba": 1,
+        "min_bidir": 1,
+        "ra": 1,
+        "ratio": 0.7,
+        "rb": 1
+      }
+    },
+    {
+      "kind": "tight_coupling",
+      "severity": "HIGH",
+      "title": "Tight coupling (synchronous mutual dependency)",
+      "summary": "Services rely heavily on each other via synchronous calls",
+      "nodes": [
+        "SERVICE:pair-03-a",
+        "SERVICE:pair-03-b"
+      ],
+      "edges": [],
+      "evidence": {
+        "ab": 1,
+        "ba": 1,
+        "min_bidir": 1,
+        "ra": 1,
+        "ratio": 0.7,
+        "rb": 1
+      }
+    }
+  ],
+  "dot_content": "digraph G {\n  rankdir=LR;\n  node [shape=box, style=rounded];\n  labelloc=\"t\"; label=\"15_Not_Overlapping_Cyclic\"; fontname=\"Helvetica\";\n  \"SERVICE:pair-02-a\" [label=\"pair-02-a\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-06-b\" [label=\"pair-06-b\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-08-b\" [label=\"pair-08-b\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-15-b\" [label=\"pair-15-b\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-01-a\" [label=\"pair-01-a\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-03-b\" [label=\"pair-03-b\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-04-b\" [label=\"pair-04-b\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-05-b\" [label=\"pair-05-b\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-12-a\" [label=\"pair-12-a\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-02-b\" [label=\"pair-02-b\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-05-a\" [label=\"pair-05-a\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-07-b\" [label=\"pair-07-b\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-12-b\" [label=\"pair-12-b\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-15-a\" [label=\"pair-15-a\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-07-a\" [label=\"pair-07-a\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-10-a\" [label=\"pair-10-a\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-13-b\" [label=\"pair-13-b\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-14-b\" [label=\"pair-14-b\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-04-a\" [label=\"pair-04-a\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-06-a\" [label=\"pair-06-a\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-09-a\" [label=\"pair-09-a\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-14-a\" [label=\"pair-14-a\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-10-b\" [label=\"pair-10-b\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-11-a\" [label=\"pair-11-a\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-01-b\" [label=\"pair-01-b\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-08-a\" [label=\"pair-08-a\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-11-b\" [label=\"pair-11-b\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-03-a\" [label=\"pair-03-a\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-09-b\" [label=\"pair-09-b\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-13-a\" [label=\"pair-13-a\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pair-01-a\" -> \"SERVICE:pair-01-b\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#0\"];\n  \"SERVICE:pair-01-b\" -> \"SERVICE:pair-01-a\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#1\"];\n  \"SERVICE:pair-02-a\" -> \"SERVICE:pair-02-b\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#2\"];\n  \"SERVICE:pair-02-b\" -> \"SERVICE:pair-02-a\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#3\"];\n  \"SERVICE:pair-03-a\" -> \"SERVICE:pair-03-b\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#4\"];\n  \"SERVICE:pair-03-b\" -> \"SERVICE:pair-03-a\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#5\"];\n  \"SERVICE:pair-04-a\" -> \"SERVICE:pair-04-b\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#6\"];\n  \"SERVICE:pair-04-b\" -> \"SERVICE:pair-04-a\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#7\"];\n  \"SERVICE:pair-05-a\" -> \"SERVICE:pair-05-b\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#8\"];\n  \"SERVICE:pair-05-b\" -> \"SERVICE:pair-05-a\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#9\"];\n  \"SERVICE:pair-06-a\" -> \"SERVICE:pair-06-b\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#10\"];\n  \"SERVICE:pair-06-b\" -> \"SERVICE:pair-06-a\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#11\"];\n  \"SERVICE:pair-07-a\" -> \"SERVICE:pair-07-b\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#12\"];\n  \"SERVICE:pair-07-b\" -> \"SERVICE:pair-07-a\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#13\"];\n  \"SERVICE:pair-08-a\" -> \"SERVICE:pair-08-b\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#14\"];\n  \"SERVICE:pair-08-b\" -> \"SERVICE:pair-08-a\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#15\"];\n  \"SERVICE:pair-09-a\" -> \"SERVICE:pair-09-b\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#16\"];\n  \"SERVICE:pair-09-b\" -> \"SERVICE:pair-09-a\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#17\"];\n  \"SERVICE:pair-10-a\" -> \"SERVICE:pair-10-b\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#18\"];\n  \"SERVICE:pair-10-b\" -> \"SERVICE:pair-10-a\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#19\"];\n  \"SERVICE:pair-11-a\" -> \"SERVICE:pair-11-b\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#20\"];\n  \"SERVICE:pair-11-b\" -> \"SERVICE:pair-11-a\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#21\"];\n  \"SERVICE:pair-12-a\" -> \"SERVICE:pair-12-b\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#22\"];\n  \"SERVICE:pair-12-b\" -> \"SERVICE:pair-12-a\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#23\"];\n  \"SERVICE:pair-13-a\" -> \"SERVICE:pair-13-b\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#24\"];\n  \"SERVICE:pair-13-b\" -> \"SERVICE:pair-13-a\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#25\"];\n  \"SERVICE:pair-14-a\" -> \"SERVICE:pair-14-b\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#26\"];\n  \"SERVICE:pair-14-b\" -> \"SERVICE:pair-14-a\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#27\"];\n  \"SERVICE:pair-15-a\" -> \"SERVICE:pair-15-b\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#28\"];\n  \"SERVICE:pair-15-b\" -> \"SERVICE:pair-15-a\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#29\"];\n}\n",
+  "version_id": "8236695a-d74c-46b8-9ab3-9f6a52550535",
+  "version_number": 2,
+  "created_at": "2026-04-11T02:36:02.653566+05:30"
+}

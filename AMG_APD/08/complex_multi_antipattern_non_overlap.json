@@ -1,0 +1,412 @@
+{
+  "graph": {
+    "nodes": {
+      "DATABASE:shared-catalog-db": {
+        "id": "DATABASE:shared-catalog-db",
+        "name": "shared-catalog-db",
+        "kind": "DATABASE"
+      },
+      "SERVICE:account-bff": {
+        "id": "SERVICE:account-bff",
+        "name": "account-bff",
+        "kind": "SERVICE"
+      },
+      "SERVICE:browse": {
+        "id": "SERVICE:browse",
+        "name": "browse",
+        "kind": "SERVICE"
+      },
+      "SERVICE:catalog": {
+        "id": "SERVICE:catalog",
+        "name": "catalog",
+        "kind": "SERVICE"
+      },
+      "SERVICE:checkout": {
+        "id": "SERVICE:checkout",
+        "name": "checkout",
+        "kind": "SERVICE"
+      },
+      "SERVICE:customer-bff": {
+        "id": "SERVICE:customer-bff",
+        "name": "customer-bff",
+        "kind": "SERVICE"
+      },
+      "SERVICE:fraud": {
+        "id": "SERVICE:fraud",
+        "name": "fraud",
+        "kind": "SERVICE"
+      },
+      "SERVICE:inventory": {
+        "id": "SERVICE:inventory",
+        "name": "inventory",
+        "kind": "SERVICE"
+      },
+      "SERVICE:notifications": {
+        "id": "SERVICE:notifications",
+        "name": "notifications",
+        "kind": "SERVICE"
+      },
+      "SERVICE:orders": {
+        "id": "SERVICE:orders",
+        "name": "orders",
+        "kind": "SERVICE"
+      },
+      "SERVICE:payments": {
+        "id": "SERVICE:payments",
+        "name": "payments",
+        "kind": "SERVICE"
+      },
+      "SERVICE:portal-ui": {
+        "id": "SERVICE:portal-ui",
+        "name": "portal-ui",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pricing": {
+        "id": "SERVICE:pricing",
+        "name": "pricing",
+        "kind": "SERVICE"
+      },
+      "SERVICE:profile": {
+        "id": "SERVICE:profile",
+        "name": "profile",
+        "kind": "SERVICE"
+      },
+      "SERVICE:receipt": {
+        "id": "SERVICE:receipt",
+        "name": "receipt",
+        "kind": "SERVICE"
+      },
+      "SERVICE:recommendations": {
+        "id": "SERVICE:recommendations",
+        "name": "recommendations",
+        "kind": "SERVICE"
+      },
+      "SERVICE:search": {
+        "id": "SERVICE:search",
+        "name": "search",
+        "kind": "SERVICE"
+      },
+      "SERVICE:statements": {
+        "id": "SERVICE:statements",
+        "name": "statements",
+        "kind": "SERVICE"
+      },
+      "SERVICE:support-bff": {
+        "id": "SERVICE:support-bff",
+        "name": "support-bff",
+        "kind": "SERVICE"
+      },
+      "SERVICE:tax": {
+        "id": "SERVICE:tax",
+        "name": "tax",
+        "kind": "SERVICE"
+      },
+      "SERVICE:wishlist": {
+        "id": "SERVICE:wishlist",
+        "name": "wishlist",
+        "kind": "SERVICE"
+      }
+    },
+    "edges": [
+      {
+        "from": "SERVICE:orders",
+        "to": "SERVICE:payments",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:payments",
+        "to": "SERVICE:orders",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:catalog",
+        "to": "DATABASE:shared-catalog-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:inventory",
+        "to": "DATABASE:shared-catalog-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:search",
+        "to": "DATABASE:shared-catalog-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:checkout",
+        "to": "SERVICE:pricing",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pricing",
+        "to": "SERVICE:tax",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:tax",
+        "to": "SERVICE:fraud",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:fraud",
+        "to": "SERVICE:receipt",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:portal-ui",
+        "to": "SERVICE:customer-bff",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:portal-ui",
+        "to": "SERVICE:account-bff",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:portal-ui",
+        "to": "SERVICE:support-bff",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-bff",
+        "to": "SERVICE:browse",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-bff",
+        "to": "SERVICE:wishlist",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-bff",
+        "to": "SERVICE:recommendations",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:account-bff",
+        "to": "SERVICE:profile",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:account-bff",
+        "to": "SERVICE:statements",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:account-bff",
+        "to": "SERVICE:notifications",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      }
+    ]
+  },
+  "detections": [
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:payments",
+        "SERVICE:orders"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "god_service",
+      "severity": "MEDIUM",
+      "title": "God service (high centrality)",
+      "summary": "Service has unusually high incoming/outgoing dependencies",
+      "nodes": [
+        "SERVICE:customer-bff"
+      ],
+      "edges": [],
+      "evidence": {
+        "degree": 4,
+        "threshold": 4
+      }
+    },
+    {
+      "kind": "god_service",
+      "severity": "MEDIUM",
+      "title": "God service (high centrality)",
+      "summary": "Service has unusually high incoming/outgoing dependencies",
+      "nodes": [
+        "SERVICE:account-bff"
+      ],
+      "edges": [],
+      "evidence": {
+        "degree": 4,
+        "threshold": 4
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:payments",
+        "SERVICE:orders"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:payments",
+        "b": "SERVICE:orders"
+      }
+    },
+    {
+      "kind": "shared_database",
+      "severity": "HIGH",
+      "title": "Shared database",
+      "summary": "Multiple services depend on the same database node",
+      "nodes": [
+        "DATABASE:shared-catalog-db",
+        "SERVICE:search",
+        "SERVICE:catalog",
+        "SERVICE:inventory"
+      ],
+      "edges": [],
+      "evidence": {
+        "clients": 3,
+        "db": "DATABASE:shared-catalog-db",
+        "min_clients": 2
+      }
+    },
+    {
+      "kind": "sync_call_chain",
+      "severity": "MEDIUM",
+      "title": "Sync call chain",
+      "summary": "Long synchronous dependency chain can amplify latency/failure impact",
+      "nodes": [
+        "SERVICE:checkout",
+        "SERVICE:pricing",
+        "SERVICE:tax",
+        "SERVICE:fraud",
+        "SERVICE:receipt"
+      ],
+      "edges": [],
+      "evidence": {
+        "edges": 4,
+        "min_edges": 4
+      }
+    },
+    {
+      "kind": "tight_coupling",
+      "severity": "HIGH",
+      "title": "Tight coupling (synchronous mutual dependency)",
+      "summary": "Services rely heavily on each other via synchronous calls",
+      "nodes": [
+        "SERVICE:orders",
+        "SERVICE:payments"
+      ],
+      "edges": [],
+      "evidence": {
+        "ab": 1,
+        "ba": 1,
+        "min_bidir": 1,
+        "ra": 1,
+        "ratio": 0.7,
+        "rb": 1
+      }
+    },
+    {
+      "kind": "ui_orchestrator",
+      "severity": "MEDIUM",
+      "title": "UI orchestrator",
+      "summary": "UI directly orchestrates multiple backend services",
+      "nodes": [
+        "SERVICE:portal-ui",
+        "SERVICE:customer-bff",
+        "SERVICE:account-bff",
+        "SERVICE:support-bff"
+      ],
+      "edges": [],
+      "evidence": {
+        "min_out": 2,
+        "sync_targets": 3,
+        "targets": 3,
+        "ui": "SERVICE:portal-ui"
+      }
+    }
+  ],
+  "dot_content": "digraph G {\n  rankdir=LR;\n  node [shape=box, style=rounded];\n  labelloc=\"t\"; label=\"complex_multi_antipattern_non_overlap\"; fontname=\"Helvetica\";\n  \"SERVICE:catalog\" [label=\"catalog\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:inventory\" [label=\"inventory\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:tax\" [label=\"tax\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:customer-bff\" [label=\"customer-bff\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:recommendations\" [label=\"recommendations\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:profile\" [label=\"profile\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:statements\" [label=\"statements\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:notifications\" [label=\"notifications\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:checkout\" [label=\"checkout\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:portal-ui\" [label=\"portal-ui\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:receipt\" [label=\"receipt\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:account-bff\" [label=\"account-bff\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:wishlist\" [label=\"wishlist\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:orders\" [label=\"orders\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:payments\" [label=\"payments\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:search\" [label=\"search\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"DATABASE:shared-catalog-db\" [label=\"shared-catalog-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"SERVICE:pricing\" [label=\"pricing\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:fraud\" [label=\"fraud\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:support-bff\" [label=\"support-bff\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:browse\" [label=\"browse\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:orders\" -> \"SERVICE:payments\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#0\"];\n  \"SERVICE:payments\" -> \"SERVICE:orders\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#1\"];\n  \"SERVICE:catalog\" -> \"DATABASE:shared-catalog-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#2\"];\n  \"SERVICE:inventory\" -> \"DATABASE:shared-catalog-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#3\"];\n  \"SERVICE:search\" -> \"DATABASE:shared-catalog-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#4\"];\n  \"SERVICE:checkout\" -> \"SERVICE:pricing\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#5\"];\n  \"SERVICE:pricing\" -> \"SERVICE:tax\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#6\"];\n  \"SERVICE:tax\" -> \"SERVICE:fraud\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#7\"];\n  \"SERVICE:fraud\" -> \"SERVICE:receipt\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#8\"];\n  \"SERVICE:portal-ui\" -> \"SERVICE:customer-bff\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#9\"];\n  \"SERVICE:portal-ui\" -> \"SERVICE:account-bff\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#10\"];\n  \"SERVICE:portal-ui\" -> \"SERVICE:support-bff\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#11\"];\n  \"SERVICE:customer-bff\" -> \"SERVICE:browse\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#12\"];\n  \"SERVICE:customer-bff\" -> \"SERVICE:wishlist\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#13\"];\n  \"SERVICE:customer-bff\" -> \"SERVICE:recommendations\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#14\"];\n  \"SERVICE:account-bff\" -> \"SERVICE:profile\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#15\"];\n  \"SERVICE:account-bff\" -> \"SERVICE:statements\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#16\"];\n  \"SERVICE:account-bff\" -> \"SERVICE:notifications\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#17\"];\n}\n",
+  "version_id": "74863392-863c-4582-b6f5-b47342375498",
+  "version_number": 5,
+  "created_at": "2026-04-11T03:28:36.695239+05:30"
+}

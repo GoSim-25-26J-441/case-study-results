@@ -1,0 +1,191 @@
+apis:
+  - name: REST
+    protocol: rest
+configs:
+  slo:
+    target_rps: 420
+conflicts: []
+constraints: {}
+datastores: []
+dependencies:
+  - from: client
+    kind: rest
+    sync: true
+    to: domain-core
+
+  - from: domain-core
+    kind: rest
+    sync: true
+    to: svc-01
+  - from: svc-01
+    kind: rest
+    sync: true
+    to: domain-core
+
+  - from: domain-core
+    kind: rest
+    sync: true
+    to: svc-02
+  - from: svc-02
+    kind: rest
+    sync: true
+    to: domain-core
+
+  - from: domain-core
+    kind: rest
+    sync: true
+    to: svc-03
+  - from: svc-03
+    kind: rest
+    sync: true
+    to: domain-core
+
+  - from: domain-core
+    kind: rest
+    sync: true
+    to: svc-04
+  - from: svc-04
+    kind: rest
+    sync: true
+    to: domain-core
+
+  - from: domain-core
+    kind: rest
+    sync: true
+    to: svc-05
+  - from: svc-05
+    kind: rest
+    sync: true
+    to: domain-core
+
+  - from: domain-core
+    kind: rest
+    sync: true
+    to: svc-06
+  - from: svc-06
+    kind: rest
+    sync: true
+    to: domain-core
+
+  - from: domain-core
+    kind: rest
+    sync: true
+    to: svc-07
+  - from: svc-07
+    kind: rest
+    sync: true
+    to: domain-core
+
+  - from: domain-core
+    kind: rest
+    sync: true
+    to: svc-08
+  - from: svc-08
+    kind: rest
+    sync: true
+    to: domain-core
+
+  - from: domain-core
+    kind: rest
+    sync: true
+    to: svc-09
+  - from: svc-09
+    kind: rest
+    sync: true
+    to: domain-core
+
+  - from: domain-core
+    kind: rest
+    sync: true
+    to: svc-10
+  - from: svc-10
+    kind: rest
+    sync: true
+    to: domain-core
+
+  - from: domain-core
+    kind: rest
+    sync: true
+    to: svc-11
+  - from: svc-11
+    kind: rest
+    sync: true
+    to: domain-core
+
+  - from: domain-core
+    kind: rest
+    sync: true
+    to: svc-12
+  - from: svc-12
+    kind: rest
+    sync: true
+    to: domain-core
+
+  - from: domain-core
+    kind: rest
+    sync: true
+    to: svc-13
+  - from: svc-13
+    kind: rest
+    sync: true
+    to: domain-core
+
+  - from: domain-core
+    kind: rest
+    sync: true
+    to: svc-14
+  - from: svc-14
+    kind: rest
+    sync: true
+    to: domain-core
+
+  - from: domain-core
+    kind: rest
+    sync: true
+    to: svc-15
+  - from: svc-15
+    kind: rest
+    sync: true
+    to: domain-core
+deploymentHints: {}
+gaps: []
+metadata:
+  generator: sample
+  schemaVersion: 0.1.0
+services:
+  - name: client
+    type: service
+  - name: domain-core
+    type: service
+  - name: svc-01
+    type: service
+  - name: svc-02
+    type: service
+  - name: svc-03
+    type: service
+  - name: svc-04
+    type: service
+  - name: svc-05
+    type: service
+  - name: svc-06
+    type: service
+  - name: svc-07
+    type: service
+  - name: svc-08
+    type: service
+  - name: svc-09
+    type: service
+  - name: svc-10
+    type: service
+  - name: svc-11
+    type: service
+  - name: svc-12
+    type: service
+  - name: svc-13
+    type: service
+  - name: svc-14
+    type: service
+  - name: svc-15
+    type: service
+topics: []
+trace: []

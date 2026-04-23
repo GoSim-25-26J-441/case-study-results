@@ -1,0 +1,146 @@
+apis:
+  - name: REST
+    protocol: rest
+configs:
+  slo:
+    target_rps: 700
+conflicts: []
+constraints: {}
+datastores: []
+dependencies:
+  - from: web-ui
+    kind: rest
+    sync: true
+    to: customer-bff
+  - from: web-ui
+    kind: rest
+    sync: true
+    to: account-bff
+  - from: web-ui
+    kind: rest
+    sync: true
+    to: support-bff
+
+  - from: customer-bff
+    kind: rest
+    sync: true
+    to: catalog-service
+  - from: customer-bff
+    kind: rest
+    sync: true
+    to: search-service
+  - from: customer-bff
+    kind: rest
+    sync: true
+    to: cart-service
+
+  - from: account-bff
+    kind: rest
+    sync: true
+    to: profile-service
+  - from: account-bff
+    kind: rest
+    sync: true
+    to: order-service
+  - from: account-bff
+    kind: rest
+    sync: true
+    to: notification-service
+
+  - from: ticket-service
+    kind: rest
+    sync: true
+    to: faq-service
+  - from: faq-service
+    kind: rest
+    sync: true
+    to: ticket-service
+
+  - from: catalog-service
+    kind: rest
+    sync: true
+    to: catalog-db
+  - from: search-service
+    kind: rest
+    sync: true
+    to: search-db
+  - from: cart-service
+    kind: rest
+    sync: true
+    to: commerce-db
+  - from: profile-service
+    kind: rest
+    sync: true
+    to: account-db
+  - from: order-service
+    kind: rest
+    sync: true
+    to: account-db
+  - from: notification-service
+    kind: rest
+    sync: true
+    to: notify-db
+
+  - from: support-bff
+    kind: rest
+    sync: true
+    to: ticket-service
+  - from: support-bff
+    kind: rest
+    sync: true
+    to: faq-service
+  - from: support-bff
+    kind: rest
+    sync: true
+    to: chat-service
+
+  - from: chat-service
+    kind: rest
+    sync: true
+    to: chat-db
+deploymentHints: {}
+gaps: []
+metadata:
+  generator: sample
+  schemaVersion: 0.1.0
+services:
+  - name: web-ui
+    type: service
+  - name: customer-bff
+    type: service
+  - name: account-bff
+    type: service
+  - name: support-bff
+    type: service
+  - name: catalog-service
+    type: service
+  - name: search-service
+    type: service
+  - name: cart-service
+    type: service
+  - name: profile-service
+    type: service
+  - name: order-service
+    type: service
+  - name: notification-service
+    type: service
+  - name: ticket-service
+    type: service
+  - name: faq-service
+    type: service
+  - name: chat-service
+    type: service
+  - name: catalog-db
+    type: service
+  - name: search-db
+    type: service
+  - name: commerce-db
+    type: service
+  - name: account-db
+    type: service
+  - name: notify-db
+    type: service
+  - name: chat-db
+    type: service
+topics: []
+trace: []

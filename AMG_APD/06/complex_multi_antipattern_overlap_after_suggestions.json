@@ -1,0 +1,371 @@
+{
+  "graph": {
+    "nodes": {
+      "API_GATEWAY:bff": {
+        "id": "API_GATEWAY:bff",
+        "name": "bff",
+        "kind": "API_GATEWAY"
+      },
+      "DATABASE:analytics-core-db": {
+        "id": "DATABASE:analytics-core-db",
+        "name": "analytics-core-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:billing-core-db": {
+        "id": "DATABASE:billing-core-db",
+        "name": "billing-core-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:order-core-db": {
+        "id": "DATABASE:order-core-db",
+        "name": "order-core-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:recommendation-core-db": {
+        "id": "DATABASE:recommendation-core-db",
+        "name": "recommendation-core-db",
+        "kind": "DATABASE"
+      },
+      "SERVICE:analytics-core": {
+        "id": "SERVICE:analytics-core",
+        "name": "analytics-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:billing-core": {
+        "id": "SERVICE:billing-core",
+        "name": "billing-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:billing-core_split": {
+        "id": "SERVICE:billing-core_split",
+        "name": "billing-core_split",
+        "kind": "SERVICE"
+      },
+      "SERVICE:inventory-core": {
+        "id": "SERVICE:inventory-core",
+        "name": "inventory-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:invoice-core": {
+        "id": "SERVICE:invoice-core",
+        "name": "invoice-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:order-core": {
+        "id": "SERVICE:order-core",
+        "name": "order-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:order-core_split": {
+        "id": "SERVICE:order-core_split",
+        "name": "order-core_split",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pricing-core": {
+        "id": "SERVICE:pricing-core",
+        "name": "pricing-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:recommendation-core": {
+        "id": "SERVICE:recommendation-core",
+        "name": "recommendation-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:shipping-core": {
+        "id": "SERVICE:shipping-core",
+        "name": "shipping-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:super-ui": {
+        "id": "SERVICE:super-ui",
+        "name": "super-ui",
+        "kind": "SERVICE"
+      },
+      "SERVICE:super-ui_split": {
+        "id": "SERVICE:super-ui_split",
+        "name": "super-ui_split",
+        "kind": "SERVICE"
+      },
+      "SERVICE:support-core": {
+        "id": "SERVICE:support-core",
+        "name": "support-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:tax-core": {
+        "id": "SERVICE:tax-core",
+        "name": "tax-core",
+        "kind": "SERVICE"
+      }
+    },
+    "edges": [
+      {
+        "from": "SERVICE:super-ui_split",
+        "to": "SERVICE:analytics-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:super-ui_split",
+        "to": "SERVICE:support-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-core",
+        "to": "SERVICE:inventory-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-core",
+        "to": "SERVICE:pricing-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-core",
+        "to": "SERVICE:shipping-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-core_split",
+        "to": "SERVICE:billing-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-core_split",
+        "to": "SERVICE:recommendation-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pricing-core",
+        "to": "SERVICE:tax-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": false
+        }
+      },
+      {
+        "from": "SERVICE:tax-core",
+        "to": "SERVICE:billing-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:billing-core",
+        "to": "SERVICE:invoice-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-core_split",
+        "to": "DATABASE:order-core-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:billing-core_split",
+        "to": "DATABASE:billing-core-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:analytics-core",
+        "to": "DATABASE:analytics-core-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:recommendation-core",
+        "to": "DATABASE:recommendation-core-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-core",
+        "to": "SERVICE:order-core_split",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:super-ui",
+        "to": "SERVICE:super-ui_split",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:billing-core",
+        "to": "SERVICE:billing-core_split",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:super-ui",
+        "to": "API_GATEWAY:bff",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:bff",
+        "to": "SERVICE:analytics-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:bff",
+        "to": "SERVICE:support-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:bff",
+        "to": "SERVICE:order-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:bff",
+        "to": "SERVICE:billing-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      }
+    ]
+  },
+  "detections": [
+    {
+      "kind": "god_service",
+      "severity": "MEDIUM",
+      "title": "God service (high centrality)",
+      "summary": "Service has unusually high incoming/outgoing dependencies",
+      "nodes": [
+        "SERVICE:order-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "degree": 4,
+        "threshold": 4
+      }
+    },
+    {
+      "kind": "god_service",
+      "severity": "MEDIUM",
+      "title": "God service (high centrality)",
+      "summary": "Service has unusually high incoming/outgoing dependencies",
+      "nodes": [
+        "SERVICE:billing-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "degree": 4,
+        "threshold": 4
+      }
+    },
+    {
+      "kind": "ui_orchestrator",
+      "severity": "MEDIUM",
+      "title": "UI orchestrator",
+      "summary": "UI directly orchestrates multiple backend services",
+      "nodes": [
+        "SERVICE:super-ui",
+        "SERVICE:super-ui_split",
+        "API_GATEWAY:bff"
+      ],
+      "edges": [],
+      "evidence": {
+        "min_out": 2,
+        "sync_targets": 2,
+        "targets": 2,
+        "ui": "SERVICE:super-ui"
+      }
+    },
+    {
+      "kind": "ui_orchestrator",
+      "severity": "MEDIUM",
+      "title": "UI orchestrator",
+      "summary": "UI directly orchestrates multiple backend services",
+      "nodes": [
+        "SERVICE:super-ui_split",
+        "SERVICE:analytics-core",
+        "SERVICE:support-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "min_out": 2,
+        "sync_targets": 2,
+        "targets": 2,
+        "ui": "SERVICE:super-ui_split"
+      }
+    }
+  ],
+  "dot_content": "digraph G {\n  rankdir=LR;\n  node [shape=box, style=rounded];\n  labelloc=\"t\"; label=\"diagramV7\"; fontname=\"Helvetica\";\n  \"SERVICE:pricing-core\" [label=\"pricing-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:invoice-core\" [label=\"invoice-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"DATABASE:order-core-db\" [label=\"order-core-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"SERVICE:billing-core_split\" [label=\"billing-core_split\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:shipping-core\" [label=\"shipping-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:tax-core\" [label=\"tax-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:analytics-core\" [label=\"analytics-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"DATABASE:billing-core-db\" [label=\"billing-core-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"DATABASE:analytics-core-db\" [label=\"analytics-core-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"SERVICE:order-core_split\" [label=\"order-core_split\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"API_GATEWAY:bff\" [label=\"bff\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:super-ui\" [label=\"super-ui\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:order-core\" [label=\"order-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:billing-core\" [label=\"billing-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:support-core\" [label=\"support-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:recommendation-core\" [label=\"recommendation-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"DATABASE:recommendation-core-db\" [label=\"recommendation-core-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"SERVICE:super-ui_split\" [label=\"super-ui_split\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:inventory-core\" [label=\"inventory-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:super-ui_split\" -> \"SERVICE:analytics-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#0\"];\n  \"SERVICE:super-ui_split\" -> \"SERVICE:support-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#1\"];\n  \"SERVICE:order-core\" -> \"SERVICE:inventory-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#2\"];\n  \"SERVICE:order-core\" -> \"SERVICE:pricing-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#3\"];\n  \"SERVICE:order-core\" -> \"SERVICE:shipping-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#4\"];\n  \"SERVICE:order-core_split\" -> \"SERVICE:billing-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#5\"];\n  \"SERVICE:order-core_split\" -> \"SERVICE:recommendation-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#6\"];\n  \"SERVICE:pricing-core\" -> \"SERVICE:tax-core\" [label=\"CALLS [rest] (async)\", tooltip=\"edge#7\"];\n  \"SERVICE:tax-core\" -> \"SERVICE:billing-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#8\"];\n  \"SERVICE:billing-core\" -> \"SERVICE:invoice-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#9\"];\n  \"SERVICE:order-core_split\" -> \"DATABASE:order-core-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#10\"];\n  \"SERVICE:billing-core_split\" -> \"DATABASE:billing-core-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#11\"];\n  \"SERVICE:analytics-core\" -> \"DATABASE:analytics-core-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#12\"];\n  \"SERVICE:recommendation-core\" -> \"DATABASE:recommendation-core-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#13\"];\n  \"SERVICE:order-core\" -> \"SERVICE:order-core_split\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#14\"];\n  \"SERVICE:super-ui\" -> \"SERVICE:super-ui_split\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#15\"];\n  \"SERVICE:billing-core\" -> \"SERVICE:billing-core_split\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#16\"];\n  \"SERVICE:super-ui\" -> \"API_GATEWAY:bff\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#17\"];\n  \"API_GATEWAY:bff\" -> \"SERVICE:analytics-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#18\"];\n  \"API_GATEWAY:bff\" -> \"SERVICE:support-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#19\"];\n  \"API_GATEWAY:bff\" -> \"SERVICE:order-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#20\"];\n  \"API_GATEWAY:bff\" -> \"SERVICE:billing-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#21\"];\n}\n",
+  "version_id": "5c674453-af7c-4488-955b-777072f89f36",
+  "version_number": 7,
+  "created_at": "2026-04-10T22:07:20.7905316Z"
+}

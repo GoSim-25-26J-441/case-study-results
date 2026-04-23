@@ -1,0 +1,80 @@
+apis:
+  - name: REST
+    protocol: rest
+configs:
+  slo:
+    target_rps: 360
+conflicts: []
+constraints: {}
+datastores: []
+dependencies:
+  - from: web-ui
+    kind: rest
+    sync: true
+    to: order-core
+
+  - from: order-core
+    kind: rest
+    sync: true
+    to: payments
+  - from: order-core
+    kind: rest
+    sync: true
+    to: inventory
+  - from: order-core
+    kind: rest
+    sync: true
+    to: pricing
+
+  - from: payments
+    kind: rest
+    sync: true
+    to: order-core
+  - from: inventory
+    kind: rest
+    sync: true
+    to: order-core
+
+  - from: pricing
+    kind: rest
+    sync: true
+    to: tax
+  - from: tax
+    kind: rest
+    sync: true
+    to: payments
+
+  - from: order-core
+    kind: rest
+    sync: true
+    to: commerce-db
+  - from: payments
+    kind: rest
+    sync: true
+    to: commerce-db
+  - from: inventory
+    kind: rest
+    sync: true
+    to: commerce-db
+deploymentHints: {}
+gaps: []
+metadata:
+  generator: sample
+  schemaVersion: 0.1.0
+services:
+  - name: web-ui
+    type: service
+  - name: order-core
+    type: service
+  - name: payments
+    type: service
+  - name: inventory
+    type: service
+  - name: pricing
+    type: service
+  - name: tax
+    type: service
+  - name: commerce-db
+    type: service
+topics: []
+trace: []

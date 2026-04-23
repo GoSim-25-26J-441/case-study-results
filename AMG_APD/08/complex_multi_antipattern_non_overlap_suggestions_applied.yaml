@@ -1,0 +1,148 @@
+apis:
+    - name: REST
+      protocol: rest
+configs:
+    slo:
+        target_rps: 560
+conflicts: []
+constraints: {}
+datastores: []
+dependencies:
+    - from: orders
+      kind: rest
+      to: payments
+    - from: catalog
+      kind: rest
+      sync: true
+      to: catalog-db
+    - from: inventory
+      kind: rest
+      sync: true
+      to: inventory-db
+    - from: search
+      kind: rest
+      sync: true
+      to: search-db
+    - from: checkout
+      kind: rest
+      sync: true
+      to: pricing
+    - from: pricing
+      kind: rest
+      to: tax
+    - from: tax
+      kind: rest
+      sync: true
+      to: fraud
+    - from: fraud
+      kind: rest
+      sync: true
+      to: receipt
+    - from: customer-bff
+      kind: rest
+      sync: true
+      to: browse
+    - from: customer-bff_split
+      kind: rest
+      sync: true
+      to: wishlist
+    - from: customer-bff_split
+      kind: rest
+      sync: true
+      to: recommendations
+    - from: account-bff
+      kind: rest
+      sync: true
+      to: profile
+    - from: account-bff_split
+      kind: rest
+      sync: true
+      to: statements
+    - from: account-bff_split
+      kind: rest
+      sync: true
+      to: notifications
+    - from: account-bff
+      kind: rest
+      sync: true
+      to: account-bff_split
+    - from: customer-bff
+      kind: rest
+      sync: true
+      to: customer-bff_split
+    - from: portal-ui
+      kind: rest
+      sync: true
+      to: bff
+    - from: bff
+      kind: rest
+      sync: true
+      to: support-bff
+    - from: bff
+      kind: rest
+      sync: true
+      to: customer-bff
+    - from: bff
+      kind: rest
+      sync: true
+      to: account-bff
+deploymentHints: {}
+gaps: []
+metadata:
+    generator: sample
+    schemaVersion: 0.1.0
+services:
+    - name: orders
+      type: service
+    - name: payments
+      type: service
+    - name: catalog
+      type: service
+    - name: inventory
+      type: service
+    - name: search
+      type: service
+    - name: checkout
+      type: service
+    - name: pricing
+      type: service
+    - name: tax
+      type: service
+    - name: fraud
+      type: service
+    - name: receipt
+      type: service
+    - name: portal-ui
+      type: service
+    - name: customer-bff
+      type: service
+    - name: account-bff
+      type: service
+    - name: support-bff
+      type: service
+    - name: browse
+      type: service
+    - name: wishlist
+      type: service
+    - name: recommendations
+      type: service
+    - name: profile
+      type: service
+    - name: statements
+      type: service
+    - name: notifications
+      type: service
+    - name: catalog-db
+      type: database
+    - name: inventory-db
+      type: database
+    - name: search-db
+      type: database
+    - name: account-bff_split
+      type: service
+    - name: customer-bff_split
+      type: service
+    - name: bff
+      type: api_gateway
+topics: []
+trace: []

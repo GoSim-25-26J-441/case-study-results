@@ -1,0 +1,280 @@
+{
+  "graph": {
+    "nodes": {
+      "API_GATEWAY:api-gateway": {
+        "id": "API_GATEWAY:api-gateway",
+        "name": "api-gateway",
+        "kind": "API_GATEWAY"
+      },
+      "DATABASE:customer-db": {
+        "id": "DATABASE:customer-db",
+        "name": "customer-db",
+        "kind": "DATABASE"
+      },
+      "SERVICE:analytics-core": {
+        "id": "SERVICE:analytics-core",
+        "name": "analytics-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:customer-core": {
+        "id": "SERVICE:customer-core",
+        "name": "customer-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:loyalty": {
+        "id": "SERVICE:loyalty",
+        "name": "loyalty",
+        "kind": "SERVICE"
+      },
+      "SERVICE:messaging": {
+        "id": "SERVICE:messaging",
+        "name": "messaging",
+        "kind": "SERVICE"
+      },
+      "SERVICE:profile": {
+        "id": "SERVICE:profile",
+        "name": "profile",
+        "kind": "SERVICE"
+      },
+      "SERVICE:recommendations": {
+        "id": "SERVICE:recommendations",
+        "name": "recommendations",
+        "kind": "SERVICE"
+      }
+    },
+    "edges": [
+      {
+        "from": "API_GATEWAY:api-gateway",
+        "to": "SERVICE:customer-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:api-gateway",
+        "to": "SERVICE:analytics-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-core",
+        "to": "SERVICE:profile",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-core",
+        "to": "SERVICE:loyalty",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-core",
+        "to": "SERVICE:recommendations",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-core",
+        "to": "SERVICE:messaging",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-core",
+        "to": "SERVICE:analytics-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:analytics-core",
+        "to": "SERVICE:customer-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:recommendations",
+        "to": "SERVICE:loyalty",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:loyalty",
+        "to": "SERVICE:recommendations",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:profile",
+        "to": "DATABASE:customer-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:loyalty",
+        "to": "DATABASE:customer-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:recommendations",
+        "to": "DATABASE:customer-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:messaging",
+        "to": "DATABASE:customer-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:messaging",
+        "to": "API_GATEWAY:api-gateway",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      }
+    ]
+  },
+  "detections": [
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:recommendations",
+        "SERVICE:loyalty"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:analytics-core",
+        "SERVICE:customer-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "god_service",
+      "severity": "MEDIUM",
+      "title": "God service (high centrality)",
+      "summary": "Service has unusually high incoming/outgoing dependencies",
+      "nodes": [
+        "SERVICE:customer-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "degree": 6,
+        "threshold": 4
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:customer-core",
+        "SERVICE:analytics-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:customer-core",
+        "b": "SERVICE:analytics-core"
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:recommendations",
+        "SERVICE:loyalty"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:recommendations",
+        "b": "SERVICE:loyalty"
+      }
+    },
+    {
+      "kind": "shared_database",
+      "severity": "HIGH",
+      "title": "Shared database",
+      "summary": "Multiple services depend on the same database node",
+      "nodes": [
+        "DATABASE:customer-db",
+        "SERVICE:loyalty",
+        "SERVICE:recommendations",
+        "SERVICE:messaging",
+        "SERVICE:profile"
+      ],
+      "edges": [],
+      "evidence": {
+        "clients": 4,
+        "db": "DATABASE:customer-db",
+        "min_clients": 2
+      }
+    }
+  ],
+  "dot_content": "digraph G {\n  rankdir=LR;\n  node [shape=box, style=rounded];\n  labelloc=\"t\"; label=\"high_multi_antipattern_overlap_b\"; fontname=\"Helvetica\";\n  \"SERVICE:profile\" [label=\"profile\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:loyalty\" [label=\"loyalty\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:recommendations\" [label=\"recommendations\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:messaging\" [label=\"messaging\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"DATABASE:customer-db\" [label=\"customer-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"API_GATEWAY:api-gateway\" [label=\"api-gateway\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:customer-core\" [label=\"customer-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:analytics-core\" [label=\"analytics-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"API_GATEWAY:api-gateway\" -> \"SERVICE:customer-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#0\"];\n  \"API_GATEWAY:api-gateway\" -> \"SERVICE:analytics-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#1\"];\n  \"SERVICE:customer-core\" -> \"SERVICE:profile\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#2\"];\n  \"SERVICE:customer-core\" -> \"SERVICE:loyalty\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#3\"];\n  \"SERVICE:customer-core\" -> \"SERVICE:recommendations\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#4\"];\n  \"SERVICE:customer-core\" -> \"SERVICE:messaging\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#5\"];\n  \"SERVICE:customer-core\" -> \"SERVICE:analytics-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#6\"];\n  \"SERVICE:analytics-core\" -> \"SERVICE:customer-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#7\"];\n  \"SERVICE:recommendations\" -> \"SERVICE:loyalty\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#8\"];\n  \"SERVICE:loyalty\" -> \"SERVICE:recommendations\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#9\"];\n  \"SERVICE:profile\" -> \"DATABASE:customer-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#10\"];\n  \"SERVICE:loyalty\" -> \"DATABASE:customer-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#11\"];\n  \"SERVICE:recommendations\" -> \"DATABASE:customer-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#12\"];\n  \"SERVICE:messaging\" -> \"DATABASE:customer-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#13\"];\n  \"SERVICE:messaging\" -> \"API_GATEWAY:api-gateway\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#14\"];\n}\n",
+  "version_id": "67327ebd-7749-4eb3-9fcc-afa4b9c68e12",
+  "version_number": 5,
+  "created_at": "2026-04-12T08:09:27.756946+05:30"
+}

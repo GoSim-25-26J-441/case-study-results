@@ -1,0 +1,262 @@
+{
+  "graph": {
+    "nodes": {
+      "DATABASE:commerce-db": {
+        "id": "DATABASE:commerce-db",
+        "name": "commerce-db",
+        "kind": "DATABASE"
+      },
+      "SERVICE:admin-ui": {
+        "id": "SERVICE:admin-ui",
+        "name": "admin-ui",
+        "kind": "SERVICE"
+      },
+      "SERVICE:alerts": {
+        "id": "SERVICE:alerts",
+        "name": "alerts",
+        "kind": "SERVICE"
+      },
+      "SERVICE:audit": {
+        "id": "SERVICE:audit",
+        "name": "audit",
+        "kind": "SERVICE"
+      },
+      "SERVICE:billing": {
+        "id": "SERVICE:billing",
+        "name": "billing",
+        "kind": "SERVICE"
+      },
+      "SERVICE:cart": {
+        "id": "SERVICE:cart",
+        "name": "cart",
+        "kind": "SERVICE"
+      },
+      "SERVICE:catalog": {
+        "id": "SERVICE:catalog",
+        "name": "catalog",
+        "kind": "SERVICE"
+      },
+      "SERVICE:invoicing": {
+        "id": "SERVICE:invoicing",
+        "name": "invoicing",
+        "kind": "SERVICE"
+      },
+      "SERVICE:metrics": {
+        "id": "SERVICE:metrics",
+        "name": "metrics",
+        "kind": "SERVICE"
+      },
+      "SERVICE:ops-hub": {
+        "id": "SERVICE:ops-hub",
+        "name": "ops-hub",
+        "kind": "SERVICE"
+      },
+      "SERVICE:reporting": {
+        "id": "SERVICE:reporting",
+        "name": "reporting",
+        "kind": "SERVICE"
+      },
+      "SERVICE:users": {
+        "id": "SERVICE:users",
+        "name": "users",
+        "kind": "SERVICE"
+      }
+    },
+    "edges": [
+      {
+        "from": "SERVICE:billing",
+        "to": "SERVICE:invoicing",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:invoicing",
+        "to": "SERVICE:billing",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:catalog",
+        "to": "DATABASE:commerce-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:cart",
+        "to": "DATABASE:commerce-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:admin-ui",
+        "to": "SERVICE:ops-hub",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:admin-ui",
+        "to": "SERVICE:users",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:admin-ui",
+        "to": "SERVICE:reporting",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:ops-hub",
+        "to": "SERVICE:metrics",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:ops-hub",
+        "to": "SERVICE:alerts",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:ops-hub",
+        "to": "SERVICE:audit",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      }
+    ]
+  },
+  "detections": [
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:invoicing",
+        "SERVICE:billing"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "god_service",
+      "severity": "MEDIUM",
+      "title": "God service (high centrality)",
+      "summary": "Service has unusually high incoming/outgoing dependencies",
+      "nodes": [
+        "SERVICE:ops-hub"
+      ],
+      "edges": [],
+      "evidence": {
+        "degree": 4,
+        "threshold": 4
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:billing",
+        "SERVICE:invoicing"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:billing",
+        "b": "SERVICE:invoicing"
+      }
+    },
+    {
+      "kind": "shared_database",
+      "severity": "MEDIUM",
+      "title": "Shared database",
+      "summary": "Multiple services depend on the same database node",
+      "nodes": [
+        "DATABASE:commerce-db",
+        "SERVICE:catalog",
+        "SERVICE:cart"
+      ],
+      "edges": [],
+      "evidence": {
+        "clients": 2,
+        "db": "DATABASE:commerce-db",
+        "min_clients": 2
+      }
+    },
+    {
+      "kind": "tight_coupling",
+      "severity": "HIGH",
+      "title": "Tight coupling (synchronous mutual dependency)",
+      "summary": "Services rely heavily on each other via synchronous calls",
+      "nodes": [
+        "SERVICE:billing",
+        "SERVICE:invoicing"
+      ],
+      "edges": [],
+      "evidence": {
+        "ab": 1,
+        "ba": 1,
+        "min_bidir": 1,
+        "ra": 1,
+        "ratio": 0.7,
+        "rb": 1
+      }
+    },
+    {
+      "kind": "ui_orchestrator",
+      "severity": "MEDIUM",
+      "title": "UI orchestrator",
+      "summary": "UI directly orchestrates multiple backend services",
+      "nodes": [
+        "SERVICE:admin-ui",
+        "SERVICE:ops-hub",
+        "SERVICE:users",
+        "SERVICE:reporting"
+      ],
+      "edges": [],
+      "evidence": {
+        "min_out": 2,
+        "sync_targets": 3,
+        "targets": 3,
+        "ui": "SERVICE:admin-ui"
+      }
+    }
+  ],
+  "dot_content": "digraph G {\n  rankdir=LR;\n  node [shape=box, style=rounded];\n  labelloc=\"t\"; label=\"simple_multi_antipattern_non_overlap\"; fontname=\"Helvetica\";\n  \"SERVICE:users\" [label=\"users\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:reporting\" [label=\"reporting\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:alerts\" [label=\"alerts\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:billing\" [label=\"billing\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:catalog\" [label=\"catalog\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:cart\" [label=\"cart\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:ops-hub\" [label=\"ops-hub\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:metrics\" [label=\"metrics\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:audit\" [label=\"audit\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:invoicing\" [label=\"invoicing\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"DATABASE:commerce-db\" [label=\"commerce-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"SERVICE:admin-ui\" [label=\"admin-ui\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:billing\" -> \"SERVICE:invoicing\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#0\"];\n  \"SERVICE:invoicing\" -> \"SERVICE:billing\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#1\"];\n  \"SERVICE:catalog\" -> \"DATABASE:commerce-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#2\"];\n  \"SERVICE:cart\" -> \"DATABASE:commerce-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#3\"];\n  \"SERVICE:admin-ui\" -> \"SERVICE:ops-hub\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#4\"];\n  \"SERVICE:admin-ui\" -> \"SERVICE:users\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#5\"];\n  \"SERVICE:admin-ui\" -> \"SERVICE:reporting\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#6\"];\n  \"SERVICE:ops-hub\" -> \"SERVICE:metrics\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#7\"];\n  \"SERVICE:ops-hub\" -> \"SERVICE:alerts\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#8\"];\n  \"SERVICE:ops-hub\" -> \"SERVICE:audit\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#9\"];\n}\n",
+  "version_id": "3f755591-829d-4974-ae10-a164845a4a5f",
+  "version_number": 4,
+  "created_at": "2026-04-11T03:28:27.479698+05:30"
+}

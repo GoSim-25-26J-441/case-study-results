@@ -1,0 +1,221 @@
+{
+  "graph": {
+    "nodes": {
+      "API_GATEWAY:bff": {
+        "id": "API_GATEWAY:bff",
+        "name": "bff",
+        "kind": "API_GATEWAY"
+      },
+      "DATABASE:profile-db": {
+        "id": "DATABASE:profile-db",
+        "name": "profile-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:subscriptions-db": {
+        "id": "DATABASE:subscriptions-db",
+        "name": "subscriptions-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:wallet-db": {
+        "id": "DATABASE:wallet-db",
+        "name": "wallet-db",
+        "kind": "DATABASE"
+      },
+      "SERVICE:account-hub": {
+        "id": "SERVICE:account-hub",
+        "name": "account-hub",
+        "kind": "SERVICE"
+      },
+      "SERVICE:account-hub_split": {
+        "id": "SERVICE:account-hub_split",
+        "name": "account-hub_split",
+        "kind": "SERVICE"
+      },
+      "SERVICE:mobile-ui": {
+        "id": "SERVICE:mobile-ui",
+        "name": "mobile-ui",
+        "kind": "SERVICE"
+      },
+      "SERVICE:notifications": {
+        "id": "SERVICE:notifications",
+        "name": "notifications",
+        "kind": "SERVICE"
+      },
+      "SERVICE:profile": {
+        "id": "SERVICE:profile",
+        "name": "profile",
+        "kind": "SERVICE"
+      },
+      "SERVICE:subscriptions": {
+        "id": "SERVICE:subscriptions",
+        "name": "subscriptions",
+        "kind": "SERVICE"
+      },
+      "SERVICE:wallet": {
+        "id": "SERVICE:wallet",
+        "name": "wallet",
+        "kind": "SERVICE"
+      },
+      "SERVICE:wallet_split": {
+        "id": "SERVICE:wallet_split",
+        "name": "wallet_split",
+        "kind": "SERVICE"
+      }
+    },
+    "edges": [
+      {
+        "from": "SERVICE:account-hub",
+        "to": "SERVICE:profile",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:account-hub_split",
+        "to": "SERVICE:subscriptions",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:account-hub_split",
+        "to": "SERVICE:wallet",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:wallet",
+        "to": "SERVICE:account-hub",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": false
+        }
+      },
+      {
+        "from": "SERVICE:subscriptions",
+        "to": "SERVICE:wallet",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": false
+        }
+      },
+      {
+        "from": "SERVICE:profile",
+        "to": "DATABASE:profile-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:subscriptions",
+        "to": "DATABASE:subscriptions-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:wallet_split",
+        "to": "DATABASE:wallet-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:account-hub",
+        "to": "SERVICE:account-hub_split",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:wallet",
+        "to": "SERVICE:wallet_split",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:mobile-ui",
+        "to": "API_GATEWAY:bff",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:bff",
+        "to": "SERVICE:account-hub",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:bff",
+        "to": "SERVICE:notifications",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      }
+    ]
+  },
+  "detections": [
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:account-hub",
+        "SERVICE:wallet",
+        "SERVICE:subscriptions",
+        "SERVICE:account-hub_split"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 4
+      }
+    },
+    {
+      "kind": "god_service",
+      "severity": "MEDIUM",
+      "title": "God service (high centrality)",
+      "summary": "Service has unusually high incoming/outgoing dependencies",
+      "nodes": [
+        "SERVICE:wallet"
+      ],
+      "edges": [],
+      "evidence": {
+        "degree": 4,
+        "threshold": 4
+      }
+    }
+  ],
+  "dot_content": "digraph G {\n  rankdir=LR;\n  node [shape=box, style=rounded];\n  labelloc=\"t\"; label=\"diagramV8\"; fontname=\"Helvetica\";\n  \"SERVICE:account-hub\" [label=\"account-hub\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:subscriptions\" [label=\"subscriptions\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:notifications\" [label=\"notifications\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"DATABASE:subscriptions-db\" [label=\"subscriptions-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"DATABASE:wallet-db\" [label=\"wallet-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"DATABASE:profile-db\" [label=\"profile-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"SERVICE:account-hub_split\" [label=\"account-hub_split\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:profile\" [label=\"profile\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:wallet\" [label=\"wallet\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:wallet_split\" [label=\"wallet_split\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"API_GATEWAY:bff\" [label=\"bff\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:mobile-ui\" [label=\"mobile-ui\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:account-hub\" -> \"SERVICE:profile\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#0\"];\n  \"SERVICE:account-hub_split\" -> \"SERVICE:subscriptions\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#1\"];\n  \"SERVICE:account-hub_split\" -> \"SERVICE:wallet\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#2\"];\n  \"SERVICE:wallet\" -> \"SERVICE:account-hub\" [label=\"CALLS [rest] (async)\", tooltip=\"edge#3\"];\n  \"SERVICE:subscriptions\" -> \"SERVICE:wallet\" [label=\"CALLS [rest] (async)\", tooltip=\"edge#4\"];\n  \"SERVICE:profile\" -> \"DATABASE:profile-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#5\"];\n  \"SERVICE:subscriptions\" -> \"DATABASE:subscriptions-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#6\"];\n  \"SERVICE:wallet_split\" -> \"DATABASE:wallet-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#7\"];\n  \"SERVICE:account-hub\" -> \"SERVICE:account-hub_split\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#8\"];\n  \"SERVICE:wallet\" -> \"SERVICE:wallet_split\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#9\"];\n  \"SERVICE:mobile-ui\" -> \"API_GATEWAY:bff\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#10\"];\n  \"API_GATEWAY:bff\" -> \"SERVICE:account-hub\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#11\"];\n  \"API_GATEWAY:bff\" -> \"SERVICE:notifications\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#12\"];\n}\n",
+  "version_id": "aab3cab4-f3c5-4c85-abed-a42c037d1101",
+  "version_number": 8,
+  "created_at": "2026-04-12T03:14:31.7277248Z"
+}

@@ -1,0 +1,98 @@
+apis:
+  - name: REST
+    protocol: rest
+configs:
+  slo:
+    target_rps: 680
+conflicts: []
+constraints: {}
+datastores: []
+dependencies:
+  - from: api-gateway
+    kind: rest
+    sync: true
+    to: customer-core
+  - from: api-gateway
+    kind: rest
+    sync: true
+    to: analytics-core
+
+  - from: customer-core
+    kind: rest
+    sync: true
+    to: profile
+  - from: customer-core
+    kind: rest
+    sync: true
+    to: loyalty
+  - from: customer-core
+    kind: rest
+    sync: true
+    to: recommendations
+  - from: customer-core
+    kind: rest
+    sync: true
+    to: messaging
+  - from: customer-core
+    kind: rest
+    sync: true
+    to: analytics-core
+
+  - from: analytics-core
+    kind: rest
+    sync: true
+    to: customer-core
+  - from: recommendations
+    kind: rest
+    sync: true
+    to: loyalty
+  - from: loyalty
+    kind: rest
+    sync: true
+    to: recommendations
+
+  - from: profile
+    kind: rest
+    sync: true
+    to: customer-db
+  - from: loyalty
+    kind: rest
+    sync: true
+    to: customer-db
+  - from: recommendations
+    kind: rest
+    sync: true
+    to: customer-db
+  - from: messaging
+    kind: rest
+    sync: true
+    to: customer-db
+
+  - from: messaging
+    kind: rest
+    sync: true
+    to: api-gateway
+deploymentHints: {}
+gaps: []
+metadata:
+  generator: sample
+  schemaVersion: 0.1.0
+services:
+  - name: api-gateway
+    type: api_gateway
+  - name: customer-core
+    type: service
+  - name: analytics-core
+    type: service
+  - name: profile
+    type: service
+  - name: loyalty
+    type: service
+  - name: recommendations
+    type: service
+  - name: messaging
+    type: service
+  - name: customer-db
+    type: service
+topics: []
+trace: []
