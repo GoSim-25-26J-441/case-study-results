@@ -1,0 +1,187 @@
+{
+  "graph": {
+    "nodes": {
+      "API_GATEWAY:bff": {
+        "id": "API_GATEWAY:bff",
+        "name": "bff",
+        "kind": "API_GATEWAY"
+      },
+      "DATABASE:cart-db": {
+        "id": "DATABASE:cart-db",
+        "name": "cart-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:catalog-db": {
+        "id": "DATABASE:catalog-db",
+        "name": "catalog-db",
+        "kind": "DATABASE"
+      },
+      "SERVICE:admin-ui": {
+        "id": "SERVICE:admin-ui",
+        "name": "admin-ui",
+        "kind": "SERVICE"
+      },
+      "SERVICE:alerts": {
+        "id": "SERVICE:alerts",
+        "name": "alerts",
+        "kind": "SERVICE"
+      },
+      "SERVICE:audit": {
+        "id": "SERVICE:audit",
+        "name": "audit",
+        "kind": "SERVICE"
+      },
+      "SERVICE:billing": {
+        "id": "SERVICE:billing",
+        "name": "billing",
+        "kind": "SERVICE"
+      },
+      "SERVICE:cart": {
+        "id": "SERVICE:cart",
+        "name": "cart",
+        "kind": "SERVICE"
+      },
+      "SERVICE:catalog": {
+        "id": "SERVICE:catalog",
+        "name": "catalog",
+        "kind": "SERVICE"
+      },
+      "SERVICE:invoicing": {
+        "id": "SERVICE:invoicing",
+        "name": "invoicing",
+        "kind": "SERVICE"
+      },
+      "SERVICE:metrics": {
+        "id": "SERVICE:metrics",
+        "name": "metrics",
+        "kind": "SERVICE"
+      },
+      "SERVICE:ops-hub": {
+        "id": "SERVICE:ops-hub",
+        "name": "ops-hub",
+        "kind": "SERVICE"
+      },
+      "SERVICE:ops-hub_split": {
+        "id": "SERVICE:ops-hub_split",
+        "name": "ops-hub_split",
+        "kind": "SERVICE"
+      },
+      "SERVICE:reporting": {
+        "id": "SERVICE:reporting",
+        "name": "reporting",
+        "kind": "SERVICE"
+      },
+      "SERVICE:users": {
+        "id": "SERVICE:users",
+        "name": "users",
+        "kind": "SERVICE"
+      }
+    },
+    "edges": [
+      {
+        "from": "SERVICE:billing",
+        "to": "SERVICE:invoicing",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": false
+        }
+      },
+      {
+        "from": "SERVICE:catalog",
+        "to": "DATABASE:catalog-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:cart",
+        "to": "DATABASE:cart-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:ops-hub",
+        "to": "SERVICE:metrics",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:ops-hub_split",
+        "to": "SERVICE:alerts",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:ops-hub_split",
+        "to": "SERVICE:audit",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:ops-hub",
+        "to": "SERVICE:ops-hub_split",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:admin-ui",
+        "to": "API_GATEWAY:bff",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:bff",
+        "to": "SERVICE:reporting",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:bff",
+        "to": "SERVICE:ops-hub",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:bff",
+        "to": "SERVICE:users",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      }
+    ]
+  },
+  "detections": [],
+  "dot_content": "digraph G {\n  rankdir=LR;\n  node [shape=box, style=rounded];\n  labelloc=\"t\"; label=\"diagramV8\"; fontname=\"Helvetica\";\n  \"SERVICE:billing\" [label=\"billing\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:ops-hub\" [label=\"ops-hub\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"DATABASE:cart-db\" [label=\"cart-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"DATABASE:catalog-db\" [label=\"catalog-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"SERVICE:catalog\" [label=\"catalog\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:users\" [label=\"users\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:audit\" [label=\"audit\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:ops-hub_split\" [label=\"ops-hub_split\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"API_GATEWAY:bff\" [label=\"bff\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:admin-ui\" [label=\"admin-ui\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:metrics\" [label=\"metrics\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:invoicing\" [label=\"invoicing\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:cart\" [label=\"cart\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:reporting\" [label=\"reporting\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:alerts\" [label=\"alerts\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:billing\" -> \"SERVICE:invoicing\" [label=\"CALLS [rest] (async)\", tooltip=\"edge#0\"];\n  \"SERVICE:catalog\" -> \"DATABASE:catalog-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#1\"];\n  \"SERVICE:cart\" -> \"DATABASE:cart-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#2\"];\n  \"SERVICE:ops-hub\" -> \"SERVICE:metrics\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#3\"];\n  \"SERVICE:ops-hub_split\" -> \"SERVICE:alerts\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#4\"];\n  \"SERVICE:ops-hub_split\" -> \"SERVICE:audit\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#5\"];\n  \"SERVICE:ops-hub\" -> \"SERVICE:ops-hub_split\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#6\"];\n  \"SERVICE:admin-ui\" -> \"API_GATEWAY:bff\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#7\"];\n  \"API_GATEWAY:bff\" -> \"SERVICE:reporting\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#8\"];\n  \"API_GATEWAY:bff\" -> \"SERVICE:ops-hub\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#9\"];\n  \"API_GATEWAY:bff\" -> \"SERVICE:users\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#10\"];\n}\n",
+  "version_id": "1bd89630-1967-4957-aceb-8bed9b800d94",
+  "version_number": 8,
+  "created_at": "2026-04-10T22:12:59.2395175Z"
+}

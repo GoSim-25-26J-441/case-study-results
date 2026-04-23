@@ -1,0 +1,79 @@
+apis:
+  - name: REST
+    protocol: rest
+configs:
+  slo:
+    target_rps: 390
+conflicts: []
+constraints: {}
+datastores: []
+dependencies:
+  - from: mobile-ui
+    kind: rest
+    sync: true
+    to: account-hub
+  - from: mobile-ui
+    kind: rest
+    sync: true
+    to: notifications
+
+  - from: account-hub
+    kind: rest
+    sync: true
+    to: profile
+  - from: account-hub
+    kind: rest
+    sync: true
+    to: subscriptions
+  - from: account-hub
+    kind: rest
+    sync: true
+    to: wallet
+
+  - from: wallet
+    kind: rest
+    sync: true
+    to: account-hub
+  - from: subscriptions
+    kind: rest
+    sync: true
+    to: wallet
+  - from: wallet
+    kind: rest
+    sync: true
+    to: subscriptions
+
+  - from: profile
+    kind: rest
+    sync: true
+    to: account-db
+  - from: subscriptions
+    kind: rest
+    sync: true
+    to: account-db
+  - from: wallet
+    kind: rest
+    sync: true
+    to: account-db
+deploymentHints: {}
+gaps: []
+metadata:
+  generator: sample
+  schemaVersion: 0.1.0
+services:
+  - name: mobile-ui
+    type: service
+  - name: account-hub
+    type: service
+  - name: profile
+    type: service
+  - name: subscriptions
+    type: service
+  - name: wallet
+    type: service
+  - name: notifications
+    type: service
+  - name: account-db
+    type: service
+topics: []
+trace: []

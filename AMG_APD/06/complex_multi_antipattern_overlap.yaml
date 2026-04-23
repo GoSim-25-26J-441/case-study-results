@@ -1,0 +1,114 @@
+apis:
+  - name: REST
+    protocol: rest
+configs:
+  slo:
+    target_rps: 520
+conflicts: []
+constraints: {}
+datastores: []
+dependencies:
+  - from: super-ui
+    kind: rest
+    sync: true
+    to: order-core
+  - from: super-ui
+    kind: rest
+    sync: true
+    to: billing-core
+  - from: super-ui
+    kind: rest
+    sync: true
+    to: analytics-core
+  - from: super-ui
+    kind: rest
+    sync: true
+    to: support-core
+
+  - from: order-core
+    kind: rest
+    sync: true
+    to: inventory-core
+  - from: order-core
+    kind: rest
+    sync: true
+    to: pricing-core
+  - from: order-core
+    kind: rest
+    sync: true
+    to: shipping-core
+  - from: order-core
+    kind: rest
+    sync: true
+    to: billing-core
+  - from: order-core
+    kind: rest
+    sync: true
+    to: recommendation-core
+
+  - from: billing-core
+    kind: rest
+    sync: true
+    to: order-core
+
+  - from: pricing-core
+    kind: rest
+    sync: true
+    to: tax-core
+  - from: tax-core
+    kind: rest
+    sync: true
+    to: billing-core
+  - from: billing-core
+    kind: rest
+    sync: true
+    to: invoice-core
+
+  - from: order-core
+    kind: rest
+    sync: true
+    to: platform-db
+  - from: billing-core
+    kind: rest
+    sync: true
+    to: platform-db
+  - from: analytics-core
+    kind: rest
+    sync: true
+    to: platform-db
+  - from: recommendation-core
+    kind: rest
+    sync: true
+    to: platform-db
+deploymentHints: {}
+gaps: []
+metadata:
+  generator: sample
+  schemaVersion: 0.1.0
+services:
+  - name: super-ui
+    type: service
+  - name: order-core
+    type: service
+  - name: billing-core
+    type: service
+  - name: analytics-core
+    type: service
+  - name: support-core
+    type: service
+  - name: inventory-core
+    type: service
+  - name: pricing-core
+    type: service
+  - name: shipping-core
+    type: service
+  - name: recommendation-core
+    type: service
+  - name: tax-core
+    type: service
+  - name: invoice-core
+    type: service
+  - name: platform-db
+    type: service
+topics: []
+trace: []

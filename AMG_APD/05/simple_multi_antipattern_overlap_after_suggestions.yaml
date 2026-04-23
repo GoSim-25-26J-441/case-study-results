@@ -1,0 +1,81 @@
+apis:
+    - name: REST
+      protocol: rest
+configs:
+    slo:
+        target_rps: 220
+conflicts: []
+constraints: {}
+datastores: []
+dependencies:
+    - from: order-hub
+      kind: rest
+      to: payments
+    - from: order-hub
+      kind: rest
+      sync: true
+      to: inventory
+    - from: order-hub_split
+      kind: rest
+      sync: true
+      to: shipping
+    - from: order-hub_split
+      kind: rest
+      sync: true
+      to: order-hub-db
+    - from: payments
+      kind: rest
+      sync: true
+      to: payments-db
+    - from: inventory
+      kind: rest
+      sync: true
+      to: inventory-db
+    - from: order-hub
+      kind: rest
+      sync: true
+      to: order-hub_split
+    - from: web-ui
+      kind: rest
+      sync: true
+      to: bff
+    - from: bff
+      kind: rest
+      sync: true
+      to: order-hub
+    - from: bff
+      kind: rest
+      sync: true
+      to: payments
+    - from: bff
+      kind: rest
+      sync: true
+      to: inventory
+deploymentHints: {}
+gaps: []
+metadata:
+    generator: sample
+    schemaVersion: 0.1.0
+services:
+    - name: web-ui
+      type: service
+    - name: order-hub
+      type: service
+    - name: payments
+      type: service
+    - name: inventory
+      type: service
+    - name: shipping
+      type: service
+    - name: order-hub-db
+      type: database
+    - name: payments-db
+      type: database
+    - name: inventory-db
+      type: database
+    - name: order-hub_split
+      type: service
+    - name: bff
+      type: api_gateway
+topics: []
+trace: []

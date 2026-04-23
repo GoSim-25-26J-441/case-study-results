@@ -1,0 +1,122 @@
+apis:
+    - name: REST
+      protocol: rest
+configs:
+    slo:
+        target_rps: 260
+conflicts: []
+constraints: {}
+datastores: []
+dependencies:
+    - from: customer-bff
+      kind: rest
+      sync: true
+      to: catalog-service
+    - from: customer-bff_split
+      kind: rest
+      sync: true
+      to: search-service
+    - from: customer-bff_split
+      kind: rest
+      sync: true
+      to: cart-service
+    - from: account-bff
+      kind: rest
+      sync: true
+      to: profile-service
+    - from: account-bff_split
+      kind: rest
+      sync: true
+      to: order-service
+    - from: account-bff_split
+      kind: rest
+      sync: true
+      to: notification-service
+    - from: catalog-service
+      kind: rest
+      sync: true
+      to: catalog-db
+    - from: search-service
+      kind: rest
+      sync: true
+      to: search-index
+    - from: cart-service
+      kind: rest
+      sync: true
+      to: cart-db
+    - from: profile-service
+      kind: rest
+      sync: true
+      to: profile-db
+    - from: order-service
+      kind: rest
+      sync: true
+      to: order-db
+    - from: notification-service
+      kind: rest
+      sync: true
+      to: notification-db
+    - from: account-bff
+      kind: rest
+      sync: true
+      to: account-bff_split
+    - from: customer-bff
+      kind: rest
+      sync: true
+      to: customer-bff_split
+    - from: web-ui
+      kind: rest
+      sync: true
+      to: bff
+    - from: bff
+      kind: rest
+      sync: true
+      to: customer-bff
+    - from: bff
+      kind: rest
+      sync: true
+      to: account-bff
+deploymentHints: {}
+gaps: []
+metadata:
+    generator: sample
+    schemaVersion: 0.1.0
+services:
+    - name: web-ui
+      type: service
+    - name: customer-bff
+      type: service
+    - name: account-bff
+      type: service
+    - name: catalog-service
+      type: service
+    - name: search-service
+      type: service
+    - name: cart-service
+      type: service
+    - name: profile-service
+      type: service
+    - name: order-service
+      type: service
+    - name: notification-service
+      type: service
+    - name: catalog-db
+      type: service
+    - name: search-index
+      type: service
+    - name: cart-db
+      type: service
+    - name: profile-db
+      type: service
+    - name: order-db
+      type: service
+    - name: notification-db
+      type: service
+    - name: account-bff_split
+      type: service
+    - name: customer-bff_split
+      type: service
+    - name: bff
+      type: api_gateway
+topics: []
+trace: []

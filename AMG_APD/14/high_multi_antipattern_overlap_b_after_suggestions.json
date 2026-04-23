@@ -1,0 +1,214 @@
+{
+  "graph": {
+    "nodes": {
+      "API_GATEWAY:api-gateway": {
+        "id": "API_GATEWAY:api-gateway",
+        "name": "api-gateway",
+        "kind": "API_GATEWAY"
+      },
+      "DATABASE:loyalty-db": {
+        "id": "DATABASE:loyalty-db",
+        "name": "loyalty-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:messaging-db": {
+        "id": "DATABASE:messaging-db",
+        "name": "messaging-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:profile-db": {
+        "id": "DATABASE:profile-db",
+        "name": "profile-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:recommendations-db": {
+        "id": "DATABASE:recommendations-db",
+        "name": "recommendations-db",
+        "kind": "DATABASE"
+      },
+      "SERVICE:analytics-core": {
+        "id": "SERVICE:analytics-core",
+        "name": "analytics-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:customer-core": {
+        "id": "SERVICE:customer-core",
+        "name": "customer-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:customer-core_split": {
+        "id": "SERVICE:customer-core_split",
+        "name": "customer-core_split",
+        "kind": "SERVICE"
+      },
+      "SERVICE:loyalty": {
+        "id": "SERVICE:loyalty",
+        "name": "loyalty",
+        "kind": "SERVICE"
+      },
+      "SERVICE:messaging": {
+        "id": "SERVICE:messaging",
+        "name": "messaging",
+        "kind": "SERVICE"
+      },
+      "SERVICE:profile": {
+        "id": "SERVICE:profile",
+        "name": "profile",
+        "kind": "SERVICE"
+      },
+      "SERVICE:recommendations": {
+        "id": "SERVICE:recommendations",
+        "name": "recommendations",
+        "kind": "SERVICE"
+      }
+    },
+    "edges": [
+      {
+        "from": "API_GATEWAY:api-gateway",
+        "to": "SERVICE:customer-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:api-gateway",
+        "to": "SERVICE:analytics-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-core",
+        "to": "SERVICE:profile",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-core",
+        "to": "SERVICE:loyalty",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-core_split",
+        "to": "SERVICE:recommendations",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-core_split",
+        "to": "SERVICE:messaging",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-core_split",
+        "to": "SERVICE:analytics-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:loyalty",
+        "to": "SERVICE:recommendations",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": false
+        }
+      },
+      {
+        "from": "SERVICE:profile",
+        "to": "DATABASE:profile-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:loyalty",
+        "to": "DATABASE:loyalty-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:recommendations",
+        "to": "DATABASE:recommendations-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:messaging",
+        "to": "DATABASE:messaging-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:messaging",
+        "to": "API_GATEWAY:api-gateway",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-core",
+        "to": "SERVICE:customer-core_split",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      }
+    ]
+  },
+  "detections": [
+    {
+      "kind": "god_service",
+      "severity": "MEDIUM",
+      "title": "God service (high centrality)",
+      "summary": "Service has unusually high incoming/outgoing dependencies",
+      "nodes": [
+        "SERVICE:customer-core_split"
+      ],
+      "edges": [],
+      "evidence": {
+        "degree": 4,
+        "threshold": 4
+      }
+    }
+  ],
+  "dot_content": "digraph G {\n  rankdir=LR;\n  node [shape=box, style=rounded];\n  labelloc=\"t\"; label=\"diagramV10\"; fontname=\"Helvetica\";\n  \"DATABASE:loyalty-db\" [label=\"loyalty-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"DATABASE:recommendations-db\" [label=\"recommendations-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"DATABASE:messaging-db\" [label=\"messaging-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"DATABASE:profile-db\" [label=\"profile-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"SERVICE:customer-core_split\" [label=\"customer-core_split\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:analytics-core\" [label=\"analytics-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:profile\" [label=\"profile\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:loyalty\" [label=\"loyalty\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:recommendations\" [label=\"recommendations\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"API_GATEWAY:api-gateway\" [label=\"api-gateway\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:customer-core\" [label=\"customer-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:messaging\" [label=\"messaging\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"API_GATEWAY:api-gateway\" -> \"SERVICE:customer-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#0\"];\n  \"API_GATEWAY:api-gateway\" -> \"SERVICE:analytics-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#1\"];\n  \"SERVICE:customer-core\" -> \"SERVICE:profile\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#2\"];\n  \"SERVICE:customer-core\" -> \"SERVICE:loyalty\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#3\"];\n  \"SERVICE:customer-core_split\" -> \"SERVICE:recommendations\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#4\"];\n  \"SERVICE:customer-core_split\" -> \"SERVICE:messaging\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#5\"];\n  \"SERVICE:customer-core_split\" -> \"SERVICE:analytics-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#6\"];\n  \"SERVICE:loyalty\" -> \"SERVICE:recommendations\" [label=\"CALLS [rest] (async)\", tooltip=\"edge#7\"];\n  \"SERVICE:profile\" -> \"DATABASE:profile-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#8\"];\n  \"SERVICE:loyalty\" -> \"DATABASE:loyalty-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#9\"];\n  \"SERVICE:recommendations\" -> \"DATABASE:recommendations-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#10\"];\n  \"SERVICE:messaging\" -> \"DATABASE:messaging-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#11\"];\n  \"SERVICE:messaging\" -> \"API_GATEWAY:api-gateway\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#12\"];\n  \"SERVICE:customer-core\" -> \"SERVICE:customer-core_split\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#13\"];\n}\n",
+  "version_id": "e70c1a34-80aa-4c94-88b2-a04116da3cb7",
+  "version_number": 10,
+  "created_at": "2026-04-12T09:05:32.5527193Z"
+}

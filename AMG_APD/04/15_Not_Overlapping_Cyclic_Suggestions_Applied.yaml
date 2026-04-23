@@ -1,0 +1,123 @@
+apis:
+    - name: REST
+      protocol: rest
+configs:
+    slo:
+        target_rps: 420
+conflicts: []
+constraints: {}
+datastores: []
+dependencies:
+    - from: pair-01-b
+      kind: rest
+      to: pair-01-a
+    - from: pair-02-a
+      kind: rest
+      to: pair-02-b
+    - from: pair-03-a
+      kind: rest
+      to: pair-03-b
+    - from: pair-04-a
+      kind: rest
+      to: pair-04-b
+    - from: pair-05-b
+      kind: rest
+      to: pair-05-a
+    - from: pair-06-a
+      kind: rest
+      to: pair-06-b
+    - from: pair-07-b
+      kind: rest
+      to: pair-07-a
+    - from: pair-08-b
+      kind: rest
+      to: pair-08-a
+    - from: pair-09-a
+      kind: rest
+      to: pair-09-b
+    - from: pair-10-a
+      kind: rest
+      to: pair-10-b
+    - from: pair-11-b
+      kind: rest
+      to: pair-11-a
+    - from: pair-12-a
+      kind: rest
+      to: pair-12-b
+    - from: pair-13-a
+      kind: rest
+      to: pair-13-b
+    - from: pair-14-a
+      kind: rest
+      to: pair-14-b
+    - from: pair-15-b
+      kind: rest
+      to: pair-15-a
+deploymentHints: {}
+gaps: []
+metadata:
+    generator: sample
+    schemaVersion: 0.1.0
+services:
+    - name: pair-01-a
+      type: service
+    - name: pair-01-b
+      type: service
+    - name: pair-02-a
+      type: service
+    - name: pair-02-b
+      type: service
+    - name: pair-03-a
+      type: service
+    - name: pair-03-b
+      type: service
+    - name: pair-04-a
+      type: service
+    - name: pair-04-b
+      type: service
+    - name: pair-05-a
+      type: service
+    - name: pair-05-b
+      type: service
+    - name: pair-06-a
+      type: service
+    - name: pair-06-b
+      type: service
+    - name: pair-07-a
+      type: service
+    - name: pair-07-b
+      type: service
+    - name: pair-08-a
+      type: service
+    - name: pair-08-b
+      type: service
+    - name: pair-09-a
+      type: service
+    - name: pair-09-b
+      type: service
+    - name: pair-10-a
+      type: service
+    - name: pair-10-b
+      type: service
+    - name: pair-11-a
+      type: service
+    - name: pair-11-b
+      type: service
+    - name: pair-12-a
+      type: service
+    - name: pair-12-b
+      type: service
+    - name: pair-13-a
+      type: service
+    - name: pair-13-b
+      type: service
+    - name: pair-14-a
+      type: service
+    - name: pair-14-b
+      type: service
+    - name: pair-15-a
+      type: service
+    - name: pair-15-b
+      type: service
+topics: []
+trace: []

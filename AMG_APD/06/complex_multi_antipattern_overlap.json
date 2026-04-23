@@ -1,0 +1,358 @@
+{
+  "graph": {
+    "nodes": {
+      "DATABASE:platform-db": {
+        "id": "DATABASE:platform-db",
+        "name": "platform-db",
+        "kind": "DATABASE"
+      },
+      "SERVICE:analytics-core": {
+        "id": "SERVICE:analytics-core",
+        "name": "analytics-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:billing-core": {
+        "id": "SERVICE:billing-core",
+        "name": "billing-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:inventory-core": {
+        "id": "SERVICE:inventory-core",
+        "name": "inventory-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:invoice-core": {
+        "id": "SERVICE:invoice-core",
+        "name": "invoice-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:order-core": {
+        "id": "SERVICE:order-core",
+        "name": "order-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pricing-core": {
+        "id": "SERVICE:pricing-core",
+        "name": "pricing-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:recommendation-core": {
+        "id": "SERVICE:recommendation-core",
+        "name": "recommendation-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:shipping-core": {
+        "id": "SERVICE:shipping-core",
+        "name": "shipping-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:super-ui": {
+        "id": "SERVICE:super-ui",
+        "name": "super-ui",
+        "kind": "SERVICE"
+      },
+      "SERVICE:support-core": {
+        "id": "SERVICE:support-core",
+        "name": "support-core",
+        "kind": "SERVICE"
+      },
+      "SERVICE:tax-core": {
+        "id": "SERVICE:tax-core",
+        "name": "tax-core",
+        "kind": "SERVICE"
+      }
+    },
+    "edges": [
+      {
+        "from": "SERVICE:super-ui",
+        "to": "SERVICE:order-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:super-ui",
+        "to": "SERVICE:billing-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:super-ui",
+        "to": "SERVICE:analytics-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:super-ui",
+        "to": "SERVICE:support-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-core",
+        "to": "SERVICE:inventory-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-core",
+        "to": "SERVICE:pricing-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-core",
+        "to": "SERVICE:shipping-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-core",
+        "to": "SERVICE:billing-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-core",
+        "to": "SERVICE:recommendation-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:billing-core",
+        "to": "SERVICE:order-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pricing-core",
+        "to": "SERVICE:tax-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:tax-core",
+        "to": "SERVICE:billing-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:billing-core",
+        "to": "SERVICE:invoice-core",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-core",
+        "to": "DATABASE:platform-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:billing-core",
+        "to": "DATABASE:platform-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:analytics-core",
+        "to": "DATABASE:platform-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:recommendation-core",
+        "to": "DATABASE:platform-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      }
+    ]
+  },
+  "detections": [
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:billing-core",
+        "SERVICE:tax-core",
+        "SERVICE:pricing-core",
+        "SERVICE:order-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 4
+      }
+    },
+    {
+      "kind": "god_service",
+      "severity": "MEDIUM",
+      "title": "God service (high centrality)",
+      "summary": "Service has unusually high incoming/outgoing dependencies",
+      "nodes": [
+        "SERVICE:super-ui"
+      ],
+      "edges": [],
+      "evidence": {
+        "degree": 4,
+        "threshold": 4
+      }
+    },
+    {
+      "kind": "god_service",
+      "severity": "MEDIUM",
+      "title": "God service (high centrality)",
+      "summary": "Service has unusually high incoming/outgoing dependencies",
+      "nodes": [
+        "SERVICE:order-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "degree": 7,
+        "threshold": 4
+      }
+    },
+    {
+      "kind": "god_service",
+      "severity": "MEDIUM",
+      "title": "God service (high centrality)",
+      "summary": "Service has unusually high incoming/outgoing dependencies",
+      "nodes": [
+        "SERVICE:billing-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "degree": 5,
+        "threshold": 4
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:billing-core",
+        "SERVICE:order-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:billing-core",
+        "b": "SERVICE:order-core"
+      }
+    },
+    {
+      "kind": "shared_database",
+      "severity": "HIGH",
+      "title": "Shared database",
+      "summary": "Multiple services depend on the same database node",
+      "nodes": [
+        "DATABASE:platform-db",
+        "SERVICE:order-core",
+        "SERVICE:billing-core",
+        "SERVICE:analytics-core",
+        "SERVICE:recommendation-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "clients": 4,
+        "db": "DATABASE:platform-db",
+        "min_clients": 2
+      }
+    },
+    {
+      "kind": "sync_call_chain",
+      "severity": "MEDIUM",
+      "title": "Sync call chain",
+      "summary": "Long synchronous dependency chain can amplify latency/failure impact",
+      "nodes": [
+        "SERVICE:super-ui",
+        "SERVICE:order-core",
+        "SERVICE:pricing-core",
+        "SERVICE:tax-core",
+        "SERVICE:billing-core",
+        "SERVICE:invoice-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "edges": 5,
+        "min_edges": 4
+      }
+    },
+    {
+      "kind": "ui_orchestrator",
+      "severity": "MEDIUM",
+      "title": "UI orchestrator",
+      "summary": "UI directly orchestrates multiple backend services",
+      "nodes": [
+        "SERVICE:super-ui",
+        "SERVICE:support-core",
+        "SERVICE:order-core",
+        "SERVICE:billing-core",
+        "SERVICE:analytics-core"
+      ],
+      "edges": [],
+      "evidence": {
+        "min_out": 2,
+        "sync_targets": 4,
+        "targets": 4,
+        "ui": "SERVICE:super-ui"
+      }
+    }
+  ],
+  "dot_content": "digraph G {\n  rankdir=LR;\n  node [shape=box, style=rounded];\n  labelloc=\"t\"; label=\"complex_multi_antipattern_overlap\"; fontname=\"Helvetica\";\n  \"SERVICE:super-ui\" [label=\"super-ui\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:order-core\" [label=\"order-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:billing-core\" [label=\"billing-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:analytics-core\" [label=\"analytics-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:support-core\" [label=\"support-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:inventory-core\" [label=\"inventory-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pricing-core\" [label=\"pricing-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:shipping-core\" [label=\"shipping-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:recommendation-core\" [label=\"recommendation-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:tax-core\" [label=\"tax-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:invoice-core\" [label=\"invoice-core\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"DATABASE:platform-db\" [label=\"platform-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"SERVICE:super-ui\" -> \"SERVICE:order-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#0\"];\n  \"SERVICE:super-ui\" -> \"SERVICE:billing-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#1\"];\n  \"SERVICE:super-ui\" -> \"SERVICE:analytics-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#2\"];\n  \"SERVICE:super-ui\" -> \"SERVICE:support-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#3\"];\n  \"SERVICE:order-core\" -> \"SERVICE:inventory-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#4\"];\n  \"SERVICE:order-core\" -> \"SERVICE:pricing-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#5\"];\n  \"SERVICE:order-core\" -> \"SERVICE:shipping-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#6\"];\n  \"SERVICE:order-core\" -> \"SERVICE:billing-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#7\"];\n  \"SERVICE:order-core\" -> \"SERVICE:recommendation-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#8\"];\n  \"SERVICE:billing-core\" -> \"SERVICE:order-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#9\"];\n  \"SERVICE:pricing-core\" -> \"SERVICE:tax-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#10\"];\n  \"SERVICE:tax-core\" -> \"SERVICE:billing-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#11\"];\n  \"SERVICE:billing-core\" -> \"SERVICE:invoice-core\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#12\"];\n  \"SERVICE:order-core\" -> \"DATABASE:platform-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#13\"];\n  \"SERVICE:billing-core\" -> \"DATABASE:platform-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#14\"];\n  \"SERVICE:analytics-core\" -> \"DATABASE:platform-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#15\"];\n  \"SERVICE:recommendation-core\" -> \"DATABASE:platform-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#16\"];\n}\n",
+  "version_id": "6c1414f5-1b03-4a7c-a5d6-b0fce1e39c01",
+  "version_number": 3,
+  "created_at": "2026-04-11T03:28:18.315014+05:30"
+}

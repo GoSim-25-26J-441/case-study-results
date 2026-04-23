@@ -1,0 +1,108 @@
+apis:
+  - name: REST
+    protocol: rest
+configs:
+  slo:
+    target_rps: 620
+conflicts: []
+constraints: {}
+datastores: []
+dependencies:
+  - from: super-ui
+    kind: rest
+    sync: true
+    to: order-orchestrator
+  - from: super-ui
+    kind: rest
+    sync: true
+    to: billing-core
+  - from: super-ui
+    kind: rest
+    sync: true
+    to: support-core
+
+  - from: order-orchestrator
+    kind: rest
+    sync: true
+    to: cart
+  - from: order-orchestrator
+    kind: rest
+    sync: true
+    to: pricing
+  - from: order-orchestrator
+    kind: rest
+    sync: true
+    to: inventory
+  - from: order-orchestrator
+    kind: rest
+    sync: true
+    to: shipping
+  - from: order-orchestrator
+    kind: rest
+    sync: true
+    to: billing-core
+
+  - from: billing-core
+    kind: rest
+    sync: true
+    to: order-orchestrator
+
+  - from: pricing
+    kind: rest
+    sync: true
+    to: tax
+  - from: tax
+    kind: rest
+    sync: true
+    to: billing-core
+  - from: billing-core
+    kind: rest
+    sync: true
+    to: invoice
+
+  - from: order-orchestrator
+    kind: rest
+    sync: true
+    to: platform-db
+  - from: billing-core
+    kind: rest
+    sync: true
+    to: platform-db
+  - from: support-core
+    kind: rest
+    sync: true
+    to: platform-db
+  - from: inventory
+    kind: rest
+    sync: true
+    to: platform-db
+deploymentHints: {}
+gaps: []
+metadata:
+  generator: sample
+  schemaVersion: 0.1.0
+services:
+  - name: super-ui
+    type: service
+  - name: order-orchestrator
+    type: service
+  - name: billing-core
+    type: service
+  - name: support-core
+    type: service
+  - name: cart
+    type: service
+  - name: pricing
+    type: service
+  - name: inventory
+    type: service
+  - name: shipping
+    type: service
+  - name: tax
+    type: service
+  - name: invoice
+    type: service
+  - name: platform-db
+    type: service
+topics: []
+trace: []

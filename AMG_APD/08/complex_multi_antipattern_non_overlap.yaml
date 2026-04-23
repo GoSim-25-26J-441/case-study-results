@@ -1,0 +1,137 @@
+apis:
+  - name: REST
+    protocol: rest
+configs:
+  slo:
+    target_rps: 560
+conflicts: []
+constraints: {}
+datastores: []
+dependencies:
+  - from: orders
+    kind: rest
+    sync: true
+    to: payments
+  - from: payments
+    kind: rest
+    sync: true
+    to: orders
+
+  - from: catalog
+    kind: rest
+    sync: true
+    to: shared-catalog-db
+  - from: inventory
+    kind: rest
+    sync: true
+    to: shared-catalog-db
+  - from: search
+    kind: rest
+    sync: true
+    to: shared-catalog-db
+
+  - from: checkout
+    kind: rest
+    sync: true
+    to: pricing
+  - from: pricing
+    kind: rest
+    sync: true
+    to: tax
+  - from: tax
+    kind: rest
+    sync: true
+    to: fraud
+  - from: fraud
+    kind: rest
+    sync: true
+    to: receipt
+
+  - from: portal-ui
+    kind: rest
+    sync: true
+    to: customer-bff
+  - from: portal-ui
+    kind: rest
+    sync: true
+    to: account-bff
+  - from: portal-ui
+    kind: rest
+    sync: true
+    to: support-bff
+
+  - from: customer-bff
+    kind: rest
+    sync: true
+    to: browse
+  - from: customer-bff
+    kind: rest
+    sync: true
+    to: wishlist
+  - from: customer-bff
+    kind: rest
+    sync: true
+    to: recommendations
+
+  - from: account-bff
+    kind: rest
+    sync: true
+    to: profile
+  - from: account-bff
+    kind: rest
+    sync: true
+    to: statements
+  - from: account-bff
+    kind: rest
+    sync: true
+    to: notifications
+deploymentHints: {}
+gaps: []
+metadata:
+  generator: sample
+  schemaVersion: 0.1.0
+services:
+  - name: orders
+    type: service
+  - name: payments
+    type: service
+  - name: catalog
+    type: service
+  - name: inventory
+    type: service
+  - name: search
+    type: service
+  - name: shared-catalog-db
+    type: service
+  - name: checkout
+    type: service
+  - name: pricing
+    type: service
+  - name: tax
+    type: service
+  - name: fraud
+    type: service
+  - name: receipt
+    type: service
+  - name: portal-ui
+    type: service
+  - name: customer-bff
+    type: service
+  - name: account-bff
+    type: service
+  - name: support-bff
+    type: service
+  - name: browse
+    type: service
+  - name: wishlist
+    type: service
+  - name: recommendations
+    type: service
+  - name: profile
+    type: service
+  - name: statements
+    type: service
+  - name: notifications
+    type: service
+topics: []
+trace: []

@@ -1,0 +1,323 @@
+{
+  "graph": {
+    "nodes": {
+      "API_GATEWAY:bff": {
+        "id": "API_GATEWAY:bff",
+        "name": "bff",
+        "kind": "API_GATEWAY"
+      },
+      "DATABASE:catalog-db": {
+        "id": "DATABASE:catalog-db",
+        "name": "catalog-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:inventory-db": {
+        "id": "DATABASE:inventory-db",
+        "name": "inventory-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:search-db": {
+        "id": "DATABASE:search-db",
+        "name": "search-db",
+        "kind": "DATABASE"
+      },
+      "SERVICE:account-bff": {
+        "id": "SERVICE:account-bff",
+        "name": "account-bff",
+        "kind": "SERVICE"
+      },
+      "SERVICE:account-bff_split": {
+        "id": "SERVICE:account-bff_split",
+        "name": "account-bff_split",
+        "kind": "SERVICE"
+      },
+      "SERVICE:browse": {
+        "id": "SERVICE:browse",
+        "name": "browse",
+        "kind": "SERVICE"
+      },
+      "SERVICE:catalog": {
+        "id": "SERVICE:catalog",
+        "name": "catalog",
+        "kind": "SERVICE"
+      },
+      "SERVICE:checkout": {
+        "id": "SERVICE:checkout",
+        "name": "checkout",
+        "kind": "SERVICE"
+      },
+      "SERVICE:customer-bff": {
+        "id": "SERVICE:customer-bff",
+        "name": "customer-bff",
+        "kind": "SERVICE"
+      },
+      "SERVICE:customer-bff_split": {
+        "id": "SERVICE:customer-bff_split",
+        "name": "customer-bff_split",
+        "kind": "SERVICE"
+      },
+      "SERVICE:fraud": {
+        "id": "SERVICE:fraud",
+        "name": "fraud",
+        "kind": "SERVICE"
+      },
+      "SERVICE:inventory": {
+        "id": "SERVICE:inventory",
+        "name": "inventory",
+        "kind": "SERVICE"
+      },
+      "SERVICE:notifications": {
+        "id": "SERVICE:notifications",
+        "name": "notifications",
+        "kind": "SERVICE"
+      },
+      "SERVICE:orders": {
+        "id": "SERVICE:orders",
+        "name": "orders",
+        "kind": "SERVICE"
+      },
+      "SERVICE:payments": {
+        "id": "SERVICE:payments",
+        "name": "payments",
+        "kind": "SERVICE"
+      },
+      "SERVICE:portal-ui": {
+        "id": "SERVICE:portal-ui",
+        "name": "portal-ui",
+        "kind": "SERVICE"
+      },
+      "SERVICE:pricing": {
+        "id": "SERVICE:pricing",
+        "name": "pricing",
+        "kind": "SERVICE"
+      },
+      "SERVICE:profile": {
+        "id": "SERVICE:profile",
+        "name": "profile",
+        "kind": "SERVICE"
+      },
+      "SERVICE:receipt": {
+        "id": "SERVICE:receipt",
+        "name": "receipt",
+        "kind": "SERVICE"
+      },
+      "SERVICE:recommendations": {
+        "id": "SERVICE:recommendations",
+        "name": "recommendations",
+        "kind": "SERVICE"
+      },
+      "SERVICE:search": {
+        "id": "SERVICE:search",
+        "name": "search",
+        "kind": "SERVICE"
+      },
+      "SERVICE:statements": {
+        "id": "SERVICE:statements",
+        "name": "statements",
+        "kind": "SERVICE"
+      },
+      "SERVICE:support-bff": {
+        "id": "SERVICE:support-bff",
+        "name": "support-bff",
+        "kind": "SERVICE"
+      },
+      "SERVICE:tax": {
+        "id": "SERVICE:tax",
+        "name": "tax",
+        "kind": "SERVICE"
+      },
+      "SERVICE:wishlist": {
+        "id": "SERVICE:wishlist",
+        "name": "wishlist",
+        "kind": "SERVICE"
+      }
+    },
+    "edges": [
+      {
+        "from": "SERVICE:orders",
+        "to": "SERVICE:payments",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": false
+        }
+      },
+      {
+        "from": "SERVICE:catalog",
+        "to": "DATABASE:catalog-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:inventory",
+        "to": "DATABASE:inventory-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:search",
+        "to": "DATABASE:search-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:checkout",
+        "to": "SERVICE:pricing",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:pricing",
+        "to": "SERVICE:tax",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": false
+        }
+      },
+      {
+        "from": "SERVICE:tax",
+        "to": "SERVICE:fraud",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:fraud",
+        "to": "SERVICE:receipt",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-bff",
+        "to": "SERVICE:browse",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-bff_split",
+        "to": "SERVICE:wishlist",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-bff_split",
+        "to": "SERVICE:recommendations",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:account-bff",
+        "to": "SERVICE:profile",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:account-bff_split",
+        "to": "SERVICE:statements",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:account-bff_split",
+        "to": "SERVICE:notifications",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:account-bff",
+        "to": "SERVICE:account-bff_split",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-bff",
+        "to": "SERVICE:customer-bff_split",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:portal-ui",
+        "to": "API_GATEWAY:bff",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:bff",
+        "to": "SERVICE:support-bff",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:bff",
+        "to": "SERVICE:customer-bff",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:bff",
+        "to": "SERVICE:account-bff",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      }
+    ]
+  },
+  "detections": [],
+  "dot_content": "digraph G {\n  rankdir=LR;\n  node [shape=box, style=rounded];\n  labelloc=\"t\"; label=\"diagramV9\"; fontname=\"Helvetica\";\n  \"SERVICE:inventory\" [label=\"inventory\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:fraud\" [label=\"fraud\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:profile\" [label=\"profile\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:account-bff_split\" [label=\"account-bff_split\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"API_GATEWAY:bff\" [label=\"bff\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:search\" [label=\"search\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:pricing\" [label=\"pricing\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:customer-bff\" [label=\"customer-bff\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:account-bff\" [label=\"account-bff\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:browse\" [label=\"browse\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:wishlist\" [label=\"wishlist\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:recommendations\" [label=\"recommendations\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:statements\" [label=\"statements\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:orders\" [label=\"orders\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:support-bff\" [label=\"support-bff\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:notifications\" [label=\"notifications\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"DATABASE:search-db\" [label=\"search-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"SERVICE:customer-bff_split\" [label=\"customer-bff_split\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:catalog\" [label=\"catalog\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:checkout\" [label=\"checkout\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:tax\" [label=\"tax\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:receipt\" [label=\"receipt\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:portal-ui\" [label=\"portal-ui\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"DATABASE:catalog-db\" [label=\"catalog-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"DATABASE:inventory-db\" [label=\"inventory-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"SERVICE:payments\" [label=\"payments\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:orders\" -> \"SERVICE:payments\" [label=\"CALLS [rest] (async)\", tooltip=\"edge#0\"];\n  \"SERVICE:catalog\" -> \"DATABASE:catalog-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#1\"];\n  \"SERVICE:inventory\" -> \"DATABASE:inventory-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#2\"];\n  \"SERVICE:search\" -> \"DATABASE:search-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#3\"];\n  \"SERVICE:checkout\" -> \"SERVICE:pricing\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#4\"];\n  \"SERVICE:pricing\" -> \"SERVICE:tax\" [label=\"CALLS [rest] (async)\", tooltip=\"edge#5\"];\n  \"SERVICE:tax\" -> \"SERVICE:fraud\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#6\"];\n  \"SERVICE:fraud\" -> \"SERVICE:receipt\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#7\"];\n  \"SERVICE:customer-bff\" -> \"SERVICE:browse\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#8\"];\n  \"SERVICE:customer-bff_split\" -> \"SERVICE:wishlist\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#9\"];\n  \"SERVICE:customer-bff_split\" -> \"SERVICE:recommendations\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#10\"];\n  \"SERVICE:account-bff\" -> \"SERVICE:profile\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#11\"];\n  \"SERVICE:account-bff_split\" -> \"SERVICE:statements\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#12\"];\n  \"SERVICE:account-bff_split\" -> \"SERVICE:notifications\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#13\"];\n  \"SERVICE:account-bff\" -> \"SERVICE:account-bff_split\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#14\"];\n  \"SERVICE:customer-bff\" -> \"SERVICE:customer-bff_split\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#15\"];\n  \"SERVICE:portal-ui\" -> \"API_GATEWAY:bff\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#16\"];\n  \"API_GATEWAY:bff\" -> \"SERVICE:support-bff\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#17\"];\n  \"API_GATEWAY:bff\" -> \"SERVICE:customer-bff\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#18\"];\n  \"API_GATEWAY:bff\" -> \"SERVICE:account-bff\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#19\"];\n}\n",
+  "version_id": "69a941a6-5256-4292-aa92-3d06eb1182f2",
+  "version_number": 9,
+  "created_at": "2026-04-10T22:18:22.2763817Z"
+}

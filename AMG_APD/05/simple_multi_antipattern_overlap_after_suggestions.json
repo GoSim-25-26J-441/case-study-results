@@ -1,0 +1,162 @@
+{
+  "graph": {
+    "nodes": {
+      "API_GATEWAY:bff": {
+        "id": "API_GATEWAY:bff",
+        "name": "bff",
+        "kind": "API_GATEWAY"
+      },
+      "DATABASE:inventory-db": {
+        "id": "DATABASE:inventory-db",
+        "name": "inventory-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:order-hub-db": {
+        "id": "DATABASE:order-hub-db",
+        "name": "order-hub-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:payments-db": {
+        "id": "DATABASE:payments-db",
+        "name": "payments-db",
+        "kind": "DATABASE"
+      },
+      "SERVICE:inventory": {
+        "id": "SERVICE:inventory",
+        "name": "inventory",
+        "kind": "SERVICE"
+      },
+      "SERVICE:order-hub": {
+        "id": "SERVICE:order-hub",
+        "name": "order-hub",
+        "kind": "SERVICE"
+      },
+      "SERVICE:order-hub_split": {
+        "id": "SERVICE:order-hub_split",
+        "name": "order-hub_split",
+        "kind": "SERVICE"
+      },
+      "SERVICE:payments": {
+        "id": "SERVICE:payments",
+        "name": "payments",
+        "kind": "SERVICE"
+      },
+      "SERVICE:shipping": {
+        "id": "SERVICE:shipping",
+        "name": "shipping",
+        "kind": "SERVICE"
+      },
+      "SERVICE:web-ui": {
+        "id": "SERVICE:web-ui",
+        "name": "web-ui",
+        "kind": "SERVICE"
+      }
+    },
+    "edges": [
+      {
+        "from": "SERVICE:order-hub",
+        "to": "SERVICE:payments",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": false
+        }
+      },
+      {
+        "from": "SERVICE:order-hub",
+        "to": "SERVICE:inventory",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-hub_split",
+        "to": "SERVICE:shipping",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-hub_split",
+        "to": "DATABASE:order-hub-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:payments",
+        "to": "DATABASE:payments-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:inventory",
+        "to": "DATABASE:inventory-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-hub",
+        "to": "SERVICE:order-hub_split",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:web-ui",
+        "to": "API_GATEWAY:bff",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:bff",
+        "to": "SERVICE:order-hub",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:bff",
+        "to": "SERVICE:payments",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:bff",
+        "to": "SERVICE:inventory",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      }
+    ]
+  },
+  "detections": [],
+  "dot_content": "digraph G {\n  rankdir=LR;\n  node [shape=box, style=rounded];\n  labelloc=\"t\"; label=\"diagramV6\"; fontname=\"Helvetica\";\n  \"SERVICE:web-ui\" [label=\"web-ui\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:order-hub\" [label=\"order-hub\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:shipping\" [label=\"shipping\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"DATABASE:inventory-db\" [label=\"inventory-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"SERVICE:payments\" [label=\"payments\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:inventory\" [label=\"inventory\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"DATABASE:order-hub-db\" [label=\"order-hub-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"DATABASE:payments-db\" [label=\"payments-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"SERVICE:order-hub_split\" [label=\"order-hub_split\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"API_GATEWAY:bff\" [label=\"bff\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:order-hub\" -> \"SERVICE:payments\" [label=\"CALLS [rest] (async)\", tooltip=\"edge#0\"];\n  \"SERVICE:order-hub\" -> \"SERVICE:inventory\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#1\"];\n  \"SERVICE:order-hub_split\" -> \"SERVICE:shipping\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#2\"];\n  \"SERVICE:order-hub_split\" -> \"DATABASE:order-hub-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#3\"];\n  \"SERVICE:payments\" -> \"DATABASE:payments-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#4\"];\n  \"SERVICE:inventory\" -> \"DATABASE:inventory-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#5\"];\n  \"SERVICE:order-hub\" -> \"SERVICE:order-hub_split\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#6\"];\n  \"SERVICE:web-ui\" -> \"API_GATEWAY:bff\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#7\"];\n  \"API_GATEWAY:bff\" -> \"SERVICE:order-hub\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#8\"];\n  \"API_GATEWAY:bff\" -> \"SERVICE:payments\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#9\"];\n  \"API_GATEWAY:bff\" -> \"SERVICE:inventory\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#10\"];\n}\n",
+  "version_id": "97715b8f-5ae0-4c25-954e-0d7b73fb3fd1",
+  "version_number": 6,
+  "created_at": "2026-04-10T22:03:34.7864786Z"
+}

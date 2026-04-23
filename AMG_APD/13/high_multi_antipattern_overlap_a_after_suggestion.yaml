@@ -1,0 +1,123 @@
+apis:
+    - name: REST
+      protocol: rest
+configs:
+    slo:
+        target_rps: 620
+conflicts: []
+constraints: {}
+datastores: []
+dependencies:
+    - from: order-orchestrator
+      kind: rest
+      sync: true
+      to: cart
+    - from: order-orchestrator
+      kind: rest
+      sync: true
+      to: pricing
+    - from: order-orchestrator
+      kind: rest
+      sync: true
+      to: inventory
+    - from: order-orchestrator_split
+      kind: rest
+      sync: true
+      to: shipping
+    - from: order-orchestrator_split
+      kind: rest
+      sync: true
+      to: billing-core
+    - from: pricing
+      kind: rest
+      to: tax
+    - from: tax
+      kind: rest
+      sync: true
+      to: billing-core
+    - from: billing-core
+      kind: rest
+      sync: true
+      to: invoice
+    - from: order-orchestrator_split
+      kind: rest
+      sync: true
+      to: order-orchestrator-db
+    - from: billing-core_split
+      kind: rest
+      sync: true
+      to: billing-core-db
+    - from: support-core
+      kind: rest
+      sync: true
+      to: support-core-db
+    - from: inventory
+      kind: rest
+      sync: true
+      to: inventory-db
+    - from: order-orchestrator
+      kind: rest
+      sync: true
+      to: order-orchestrator_split
+    - from: billing-core
+      kind: rest
+      sync: true
+      to: billing-core_split
+    - from: super-ui
+      kind: rest
+      sync: true
+      to: bff
+    - from: bff
+      kind: rest
+      sync: true
+      to: billing-core
+    - from: bff
+      kind: rest
+      sync: true
+      to: support-core
+    - from: bff
+      kind: rest
+      sync: true
+      to: order-orchestrator
+deploymentHints: {}
+gaps: []
+metadata:
+    generator: sample
+    schemaVersion: 0.1.0
+services:
+    - name: super-ui
+      type: service
+    - name: order-orchestrator
+      type: service
+    - name: billing-core
+      type: service
+    - name: support-core
+      type: service
+    - name: cart
+      type: service
+    - name: pricing
+      type: service
+    - name: inventory
+      type: service
+    - name: shipping
+      type: service
+    - name: tax
+      type: service
+    - name: invoice
+      type: service
+    - name: order-orchestrator-db
+      type: database
+    - name: billing-core-db
+      type: database
+    - name: support-core-db
+      type: database
+    - name: inventory-db
+      type: database
+    - name: order-orchestrator_split
+      type: service
+    - name: billing-core_split
+      type: service
+    - name: bff
+      type: api_gateway
+topics: []
+trace: []

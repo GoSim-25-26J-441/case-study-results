@@ -1,0 +1,424 @@
+{
+  "graph": {
+    "nodes": {
+      "DATABASE:account-db": {
+        "id": "DATABASE:account-db",
+        "name": "account-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:catalog-db": {
+        "id": "DATABASE:catalog-db",
+        "name": "catalog-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:chat-db": {
+        "id": "DATABASE:chat-db",
+        "name": "chat-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:commerce-db": {
+        "id": "DATABASE:commerce-db",
+        "name": "commerce-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:notify-db": {
+        "id": "DATABASE:notify-db",
+        "name": "notify-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:search-db": {
+        "id": "DATABASE:search-db",
+        "name": "search-db",
+        "kind": "DATABASE"
+      },
+      "SERVICE:account-bff": {
+        "id": "SERVICE:account-bff",
+        "name": "account-bff",
+        "kind": "SERVICE"
+      },
+      "SERVICE:cart-service": {
+        "id": "SERVICE:cart-service",
+        "name": "cart-service",
+        "kind": "SERVICE"
+      },
+      "SERVICE:catalog-service": {
+        "id": "SERVICE:catalog-service",
+        "name": "catalog-service",
+        "kind": "SERVICE"
+      },
+      "SERVICE:chat-service": {
+        "id": "SERVICE:chat-service",
+        "name": "chat-service",
+        "kind": "SERVICE"
+      },
+      "SERVICE:customer-bff": {
+        "id": "SERVICE:customer-bff",
+        "name": "customer-bff",
+        "kind": "SERVICE"
+      },
+      "SERVICE:faq-service": {
+        "id": "SERVICE:faq-service",
+        "name": "faq-service",
+        "kind": "SERVICE"
+      },
+      "SERVICE:notification-service": {
+        "id": "SERVICE:notification-service",
+        "name": "notification-service",
+        "kind": "SERVICE"
+      },
+      "SERVICE:order-service": {
+        "id": "SERVICE:order-service",
+        "name": "order-service",
+        "kind": "SERVICE"
+      },
+      "SERVICE:profile-service": {
+        "id": "SERVICE:profile-service",
+        "name": "profile-service",
+        "kind": "SERVICE"
+      },
+      "SERVICE:search-service": {
+        "id": "SERVICE:search-service",
+        "name": "search-service",
+        "kind": "SERVICE"
+      },
+      "SERVICE:support-bff": {
+        "id": "SERVICE:support-bff",
+        "name": "support-bff",
+        "kind": "SERVICE"
+      },
+      "SERVICE:ticket-service": {
+        "id": "SERVICE:ticket-service",
+        "name": "ticket-service",
+        "kind": "SERVICE"
+      },
+      "SERVICE:web-ui": {
+        "id": "SERVICE:web-ui",
+        "name": "web-ui",
+        "kind": "SERVICE"
+      }
+    },
+    "edges": [
+      {
+        "from": "SERVICE:web-ui",
+        "to": "SERVICE:customer-bff",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:web-ui",
+        "to": "SERVICE:account-bff",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:web-ui",
+        "to": "SERVICE:support-bff",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-bff",
+        "to": "SERVICE:catalog-service",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-bff",
+        "to": "SERVICE:search-service",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:customer-bff",
+        "to": "SERVICE:cart-service",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:account-bff",
+        "to": "SERVICE:profile-service",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:account-bff",
+        "to": "SERVICE:order-service",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:account-bff",
+        "to": "SERVICE:notification-service",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:ticket-service",
+        "to": "SERVICE:faq-service",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:faq-service",
+        "to": "SERVICE:ticket-service",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:catalog-service",
+        "to": "DATABASE:catalog-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:search-service",
+        "to": "DATABASE:search-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:cart-service",
+        "to": "DATABASE:commerce-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:profile-service",
+        "to": "DATABASE:account-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:order-service",
+        "to": "DATABASE:account-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:notification-service",
+        "to": "DATABASE:notify-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:support-bff",
+        "to": "SERVICE:ticket-service",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:support-bff",
+        "to": "SERVICE:faq-service",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:support-bff",
+        "to": "SERVICE:chat-service",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:chat-service",
+        "to": "DATABASE:chat-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      }
+    ]
+  },
+  "detections": [
+    {
+      "kind": "cycles",
+      "severity": "HIGH",
+      "title": "Cyclic dependency",
+      "summary": "A loop of service dependencies was detected",
+      "nodes": [
+        "SERVICE:ticket-service",
+        "SERVICE:faq-service"
+      ],
+      "edges": [],
+      "evidence": {
+        "cycle_size": 2
+      }
+    },
+    {
+      "kind": "god_service",
+      "severity": "MEDIUM",
+      "title": "God service (high centrality)",
+      "summary": "Service has unusually high incoming/outgoing dependencies",
+      "nodes": [
+        "SERVICE:customer-bff"
+      ],
+      "edges": [],
+      "evidence": {
+        "degree": 4,
+        "threshold": 4
+      }
+    },
+    {
+      "kind": "god_service",
+      "severity": "MEDIUM",
+      "title": "God service (high centrality)",
+      "summary": "Service has unusually high incoming/outgoing dependencies",
+      "nodes": [
+        "SERVICE:support-bff"
+      ],
+      "edges": [],
+      "evidence": {
+        "degree": 4,
+        "threshold": 4
+      }
+    },
+    {
+      "kind": "god_service",
+      "severity": "MEDIUM",
+      "title": "God service (high centrality)",
+      "summary": "Service has unusually high incoming/outgoing dependencies",
+      "nodes": [
+        "SERVICE:account-bff"
+      ],
+      "edges": [],
+      "evidence": {
+        "degree": 4,
+        "threshold": 4
+      }
+    },
+    {
+      "kind": "ping_pong_dependency",
+      "severity": "MEDIUM",
+      "title": "Ping-pong dependency",
+      "summary": "Two services depend on each other (mutual calls)",
+      "nodes": [
+        "SERVICE:ticket-service",
+        "SERVICE:faq-service"
+      ],
+      "edges": [],
+      "evidence": {
+        "a": "SERVICE:ticket-service",
+        "b": "SERVICE:faq-service"
+      }
+    },
+    {
+      "kind": "shared_database",
+      "severity": "MEDIUM",
+      "title": "Shared database",
+      "summary": "Multiple services depend on the same database node",
+      "nodes": [
+        "DATABASE:account-db",
+        "SERVICE:profile-service",
+        "SERVICE:order-service"
+      ],
+      "edges": [],
+      "evidence": {
+        "clients": 2,
+        "db": "DATABASE:account-db",
+        "min_clients": 2
+      }
+    },
+    {
+      "kind": "tight_coupling",
+      "severity": "HIGH",
+      "title": "Tight coupling (synchronous mutual dependency)",
+      "summary": "Services rely heavily on each other via synchronous calls",
+      "nodes": [
+        "SERVICE:faq-service",
+        "SERVICE:ticket-service"
+      ],
+      "edges": [],
+      "evidence": {
+        "ab": 1,
+        "ba": 1,
+        "min_bidir": 1,
+        "ra": 1,
+        "ratio": 0.7,
+        "rb": 1
+      }
+    },
+    {
+      "kind": "ui_orchestrator",
+      "severity": "MEDIUM",
+      "title": "UI orchestrator",
+      "summary": "UI directly orchestrates multiple backend services",
+      "nodes": [
+        "SERVICE:web-ui",
+        "SERVICE:customer-bff",
+        "SERVICE:account-bff",
+        "SERVICE:support-bff"
+      ],
+      "edges": [],
+      "evidence": {
+        "min_out": 2,
+        "sync_targets": 3,
+        "targets": 3,
+        "ui": "SERVICE:web-ui"
+      }
+    }
+  ],
+  "dot_content": "digraph G {\n  rankdir=LR;\n  node [shape=box, style=rounded];\n  labelloc=\"t\"; label=\"high_multi_antipattern_nonimpact_overlap\"; fontname=\"Helvetica\";\n  \"SERVICE:account-bff\" [label=\"account-bff\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:notification-service\" [label=\"notification-service\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:chat-service\" [label=\"chat-service\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"DATABASE:search-db\" [label=\"search-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"DATABASE:commerce-db\" [label=\"commerce-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"SERVICE:customer-bff\" [label=\"customer-bff\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:search-service\" [label=\"search-service\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:cart-service\" [label=\"cart-service\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:faq-service\" [label=\"faq-service\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"DATABASE:notify-db\" [label=\"notify-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"DATABASE:chat-db\" [label=\"chat-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"SERVICE:web-ui\" [label=\"web-ui\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:support-bff\" [label=\"support-bff\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:catalog-service\" [label=\"catalog-service\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:ticket-service\" [label=\"ticket-service\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"DATABASE:account-db\" [label=\"account-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"SERVICE:profile-service\" [label=\"profile-service\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:order-service\" [label=\"order-service\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"DATABASE:catalog-db\" [label=\"catalog-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"SERVICE:web-ui\" -> \"SERVICE:customer-bff\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#0\"];\n  \"SERVICE:web-ui\" -> \"SERVICE:account-bff\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#1\"];\n  \"SERVICE:web-ui\" -> \"SERVICE:support-bff\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#2\"];\n  \"SERVICE:customer-bff\" -> \"SERVICE:catalog-service\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#3\"];\n  \"SERVICE:customer-bff\" -> \"SERVICE:search-service\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#4\"];\n  \"SERVICE:customer-bff\" -> \"SERVICE:cart-service\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#5\"];\n  \"SERVICE:account-bff\" -> \"SERVICE:profile-service\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#6\"];\n  \"SERVICE:account-bff\" -> \"SERVICE:order-service\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#7\"];\n  \"SERVICE:account-bff\" -> \"SERVICE:notification-service\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#8\"];\n  \"SERVICE:ticket-service\" -> \"SERVICE:faq-service\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#9\"];\n  \"SERVICE:faq-service\" -> \"SERVICE:ticket-service\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#10\"];\n  \"SERVICE:catalog-service\" -> \"DATABASE:catalog-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#11\"];\n  \"SERVICE:search-service\" -> \"DATABASE:search-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#12\"];\n  \"SERVICE:cart-service\" -> \"DATABASE:commerce-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#13\"];\n  \"SERVICE:profile-service\" -> \"DATABASE:account-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#14\"];\n  \"SERVICE:order-service\" -> \"DATABASE:account-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#15\"];\n  \"SERVICE:notification-service\" -> \"DATABASE:notify-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#16\"];\n  \"SERVICE:support-bff\" -> \"SERVICE:ticket-service\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#17\"];\n  \"SERVICE:support-bff\" -> \"SERVICE:faq-service\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#18\"];\n  \"SERVICE:support-bff\" -> \"SERVICE:chat-service\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#19\"];\n  \"SERVICE:chat-service\" -> \"DATABASE:chat-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#20\"];\n}\n",
+  "version_id": "56593e85-ef69-474b-939b-3d747915faf8",
+  "version_number": 6,
+  "created_at": "2026-04-12T08:09:38.981948+05:30"
+}

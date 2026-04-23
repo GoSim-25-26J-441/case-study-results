@@ -1,0 +1,88 @@
+{
+  "graph": {
+    "nodes": {
+      "API_GATEWAY:bff": {
+        "id": "API_GATEWAY:bff",
+        "name": "bff",
+        "kind": "API_GATEWAY"
+      },
+      "DATABASE:auth-db": {
+        "id": "DATABASE:auth-db",
+        "name": "auth-db",
+        "kind": "DATABASE"
+      },
+      "DATABASE:catalog-db": {
+        "id": "DATABASE:catalog-db",
+        "name": "catalog-db",
+        "kind": "DATABASE"
+      },
+      "SERVICE:auth-service": {
+        "id": "SERVICE:auth-service",
+        "name": "auth-service",
+        "kind": "SERVICE"
+      },
+      "SERVICE:catalog-service": {
+        "id": "SERVICE:catalog-service",
+        "name": "catalog-service",
+        "kind": "SERVICE"
+      },
+      "SERVICE:web-ui": {
+        "id": "SERVICE:web-ui",
+        "name": "web-ui",
+        "kind": "SERVICE"
+      }
+    },
+    "edges": [
+      {
+        "from": "SERVICE:web-ui",
+        "to": "API_GATEWAY:bff",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:bff",
+        "to": "SERVICE:auth-service",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "API_GATEWAY:bff",
+        "to": "SERVICE:catalog-service",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:auth-service",
+        "to": "DATABASE:auth-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      },
+      {
+        "from": "SERVICE:catalog-service",
+        "to": "DATABASE:catalog-db",
+        "kind": "CALLS",
+        "attrs": {
+          "dep_kind": "rest",
+          "sync": true
+        }
+      }
+    ]
+  },
+  "detections": [],
+  "dot_content": "digraph G {\n  rankdir=LR;\n  node [shape=box, style=rounded];\n  labelloc=\"t\"; label=\"Simple_Clean_Architecture\"; fontname=\"Helvetica\";\n  \"SERVICE:web-ui\" [label=\"web-ui\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:auth-service\" [label=\"auth-service\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:catalog-service\" [label=\"catalog-service\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"DATABASE:auth-db\" [label=\"auth-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"DATABASE:catalog-db\" [label=\"catalog-db\", shape=cylinder,style=\"filled\",fillcolor=\"#fff3cd\"];\n  \"API_GATEWAY:bff\" [label=\"bff\", shape=box,style=\"rounded,filled\",fillcolor=\"#eef6ff\"];\n  \"SERVICE:web-ui\" -> \"API_GATEWAY:bff\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#0\"];\n  \"API_GATEWAY:bff\" -> \"SERVICE:auth-service\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#1\"];\n  \"API_GATEWAY:bff\" -> \"SERVICE:catalog-service\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#2\"];\n  \"SERVICE:auth-service\" -> \"DATABASE:auth-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#3\"];\n  \"SERVICE:catalog-service\" -> \"DATABASE:catalog-db\" [label=\"CALLS [rest] (sync)\", tooltip=\"edge#4\"];\n}\n",
+  "version_id": "1f229f8f-33b4-41f2-8fde-e2e9d13de02b",
+  "version_number": 8,
+  "created_at": "2026-04-11T02:51:00.618331+05:30"
+}

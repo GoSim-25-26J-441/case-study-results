@@ -1,0 +1,91 @@
+apis:
+    - name: REST
+      protocol: rest
+configs:
+    slo:
+        target_rps: 240
+conflicts: []
+constraints: {}
+datastores: []
+dependencies:
+    - from: billing
+      kind: rest
+      to: invoicing
+    - from: catalog
+      kind: rest
+      sync: true
+      to: catalog-db
+    - from: cart
+      kind: rest
+      sync: true
+      to: cart-db
+    - from: ops-hub
+      kind: rest
+      sync: true
+      to: metrics
+    - from: ops-hub_split
+      kind: rest
+      sync: true
+      to: alerts
+    - from: ops-hub_split
+      kind: rest
+      sync: true
+      to: audit
+    - from: ops-hub
+      kind: rest
+      sync: true
+      to: ops-hub_split
+    - from: admin-ui
+      kind: rest
+      sync: true
+      to: bff
+    - from: bff
+      kind: rest
+      sync: true
+      to: reporting
+    - from: bff
+      kind: rest
+      sync: true
+      to: ops-hub
+    - from: bff
+      kind: rest
+      sync: true
+      to: users
+deploymentHints: {}
+gaps: []
+metadata:
+    generator: sample
+    schemaVersion: 0.1.0
+services:
+    - name: billing
+      type: service
+    - name: invoicing
+      type: service
+    - name: catalog
+      type: service
+    - name: cart
+      type: service
+    - name: admin-ui
+      type: service
+    - name: ops-hub
+      type: service
+    - name: users
+      type: service
+    - name: reporting
+      type: service
+    - name: metrics
+      type: service
+    - name: alerts
+      type: service
+    - name: audit
+      type: service
+    - name: ops-hub_split
+      type: service
+    - name: catalog-db
+      type: database
+    - name: cart-db
+      type: database
+    - name: bff
+      type: api_gateway
+topics: []
+trace: []
